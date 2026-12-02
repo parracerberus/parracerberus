@@ -137,14 +137,14 @@ textarea.inp{min-height:120px;resize:vertical;line-height:1.5}
     <h1>Creative<br>Strategist.</h1>
     <p class="lead">Buscamos un/a Creative Strategist para Cerberus. Esta es la prueba técnica: tres ejercicios que simulan el trabajo real del rol. Tomate el tiempo que necesites y entregá todo al final.</p>
     <div class="meta">
-      <div><b>3</b><span class="mono">Pruebas</span></div>
+      <div><b>2</b><span class="mono">Pruebas</span></div>
       <div><b>Links</b><span class="mono">Formato de entrega</span></div>
     </div>
   </section>
 
   <div class="section-label"><h2>Cómo funciona</h2><span class="mono">Leé esto primero</span></div>
   <div class="steps">
-    <div class="step"><span class="n">01</span><h3>Resolvé las 3 pruebas</h3><p>Cada una evalúa una parte distinta del rol. No hay una única respuesta correcta: queremos ver cómo pensás.</p></div>
+    <div class="step"><span class="n">01</span><h3>Resolvé las 2 pruebas</h3><p>Cada una evalúa una parte distinta del rol. No hay una única respuesta correcta: queremos ver cómo pensás.</p></div>
     <div class="step"><span class="n">02</span><h3>Cargá tus entregas</h3><p>Subí cada entregable a Drive, Frame.io o el link que uses, y pegá acá los enlaces (dejalos en modo "cualquiera con el link").</p></div>
     <div class="step"><span class="n">03</span><h3>Entregá todo junto</h3><p>Completá tus datos y tocá "Entregar". Nos llega tu postulación con los tres ejercicios.</p></div>
   </div>
@@ -161,7 +161,7 @@ textarea.inp{min-height:120px;resize:vertical;line-height:1.5}
     </div>
   </div>
 
-  <div class="section-label"><h2>Las pruebas</h2><span class="mono" id="count">0 / 3 completas</span></div>
+  <div class="section-label"><h2>Las pruebas</h2><span class="mono" id="count">0 / 2 completas</span></div>
   <div id="tests"></div>
 
   <div class="section-label" id="enviar"><h2>Entregar</h2><span class="mono">Último paso</span></div>
@@ -178,7 +178,7 @@ textarea.inp{min-height:120px;resize:vertical;line-height:1.5}
 </main>
 
 <div class="submit-bar"><div class="submit-in">
-  <span class="status"><b id="statusN">0</b> de 3 pruebas listas · datos <b id="statusD">incompletos</b></span>
+  <span class="status"><b id="statusN">0</b> de 2 pruebas listas · datos <b id="statusD">incompletos</b></span>
   <span class="saved" id="saved">Guardado ✓</span>
   <span class="spacer"></span>
   <button class="btn primary" id="btnSend2">Entregar postulación</button>
@@ -195,60 +195,7 @@ const FORMSPREE_ENDPOINT = "https://formspree.io/f/xeagykdy";
 
 const TESTS = [
   {
-    id:"t1", title:"Prueba 1 — Dirección creativa de un Cinematic", sub:"Capricorn Literature · ad de 45s para Meta",
-    time:"~1.5 h", tags:["Dirección creativa","Cinematic"],
-    brief:`<h4>Objetivo</h4>
-      <p>El objetivo es hacer una <b>dirección creativa</b> para el editor y/o animador que optimice el flujo de trabajo y llegue a un resultado satisfactorio para el cliente y para Cerberus, a partir del script y la info del cliente que están más abajo.</p>
-      <h4>Reglas</h4>
-      <ul>
-        <li>El script ya está confirmado. No hace falta reescribirlo ni editarlo.</li>
-        <li>Sos libre de encarar la dirección creativa de la manera que creas mejor y más eficiente: buscar assets, música, voiceover, referencias audiovisuales, moodboards, branding y cualquier cosa que facilite el proceso.</li>
-        <li>Una vez definidos esos elementos, tenés que comunicar tu dirección creativa al equipo para empezar a ejecutar el video. <b>Eso es tu entregable.</b></li>
-        <li>Recomendación: grabá un <a href="https://www.loom.com" target="_blank" rel="noopener">Loom</a> mostrando tus ideas en cada parte del script, música / cambios de ritmo, referencias estéticas y cualquier otro asset útil para ejecutar el video.</li>
-      </ul>
-      <h4>Qué evaluamos</h4>
-      <ul>
-        <li>La dirección creativa en sí: calidad de ideas, estética y nivel de detalle.</li>
-        <li>La forma en que comunicás las ideas al equipo para su ejecución.</li>
-      </ul>
-      <h4>Script</h4>
-      <p style="white-space:pre-line;border-left:3px solid var(--line);padding-left:16px;color:var(--ink2)">Imagine holding a piece of history in your hands...
-Something that has survived the worst of wars...
-Diseases...
-And disasters...
-Something that has stood the test of time for hundreds of years.
-In an era where everything is going digital...
-It's not only important... but crucial to preserve what makes us human.
-To preserve... our history.
-That's why we created Capricorn Literature.
-The #1 platform for collectors, booksellers, and history enthusiasts.
-Not only can you find and acquire the rarest books in the world...
-But you can purchase them with confidence due to our AI Authentication process!
-All you need to do is click the profile icon at the top right of our site...
-Create your new account in just 30 seconds...
-And start enjoying your next discoveries today...
-Sign up today.</p>
-      <h4>Información del cliente</h4>
-      <ul>
-        <li>Es un cliente ficticio.</li>
-        <li>Tiene una plataforma que conecta compradores y vendedores de libros de colección.</li>
-        <li>La idea es un ad de 45 segundos con este script para Facebook / Instagram, targeteando a coleccionistas para que se registren en la plataforma y empiecen a transaccionar.</li>
-        <li>Le gusta lo vintage, la historia, lo auténtico, lo análogo, lo material, sin rechazar lo moderno (tiene una plataforma digital).</li>
-        <li>Categorizamos este video como un <b>Cinematic</b>: nuestro nivel más alto. Se hace desde cero, sin assets ni raw footage del cliente.</li>
-        <li>El editor busca los assets audiovisuales (b-roll, etc.); tu trabajo es guiar el criterio estético y las referencias para que sepa qué elegir según el objetivo del cliente.</li>
-        <li>El video entero es sourced de la web + animaciones 2D o 3D hechas por nosotros. Tu brief va a ser para un editor y un animador. Sos libre de idear cualquier animación.</li>
-        <li>Recomendación de orden: 1) estética audiovisual / referencias, 2) voiceover, 3) música / cambios de ritmo, 4) ideas concretas para cada oración del script.</li>
-      </ul>
-      <h4>Cinematics de referencia</h4>
-      <ul>
-        <li><a href="https://f.io/YmaQVWwk" target="_blank" rel="noopener">Referencia 1 ↗</a></li>
-        <li><a href="https://f.io/NMu0QMfL" target="_blank" rel="noopener">Referencia 2 ↗</a></li>
-        <li><a href="https://f.io/eZ4k4-OQ" target="_blank" rel="noopener">Referencia 3 ↗</a></li>
-      </ul>`,
-    deliver:"Link a tu Loom con la dirección creativa"
-  },
-  {
-    id:"t2", title:"Prueba 2 — Análisis creativo + dirección (Loom)", sub:"Reaccioná y evaluá 3 videos del equipo",
+    id:"t2", title:"Prueba 1 — Análisis creativo + dirección (Loom)", sub:"Reaccioná y evaluá 3 videos del equipo",
     time:"~1 h", tags:["Criterio","Análisis"],
     brief:`<h4>Contexto</h4>
       <p>En esta instancia no buscamos que edites ni que produzcas nada nuevo. El objetivo es evaluar tu <b>criterio creativo, sensibilidad estética, capacidad de análisis y claridad para comunicar decisiones audiovisuales.</b></p>
@@ -279,7 +226,7 @@ Sign up today.</p>
     deliver:"Link a tu Loom con el análisis"
   },
   {
-    id:"t3", title:"Prueba 3 — Estrategia creativa de un producto", sub:"Lumé Skin · skincare DTC para el mercado US",
+    id:"t3", title:"Prueba 2 — Estrategia creativa de un producto", sub:"Lumé Skin · skincare DTC para el mercado US",
     tags:["Estrategia","Ángulos","Testeo"],
     brief:`<h4>Contexto</h4>
       <p>En esta prueba no evaluamos ejecución, sino tu <b>pensamiento estratégico</b>: cómo pasás de un producto y unos datos a una apuesta creativa clara para paid social (Meta), antes de que exista el video.</p>
@@ -331,12 +278,12 @@ function save(){
 function testDone(t){ return (state[t.id+'_done']); }
 function refresh(){
   const done=TESTS.filter(testDone).length;
-  $('#count').textContent=done+' / 3 completas';
+  $('#count').textContent=done+' / '+TESTS.length+' completas';
   $('#statusN').textContent=done;
   const dataOk=(state.a_name&&state.a_email);
   $('#statusD').textContent=dataOk?'completos':'incompletos';
   $('#prog').innerHTML=TESTS.map(t=>`<i class="${testDone(t)?'done':''}"></i>`).join('');
-  const ready=done===3&&dataOk;
+  const ready=done===TESTS.length&&dataOk;
   [$('#btnSend'),$('#btnSend2')].forEach(b=>b.disabled=!ready);
 }
 
