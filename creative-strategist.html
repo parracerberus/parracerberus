@@ -135,7 +135,7 @@ textarea.inp{min-height:120px;resize:vertical;line-height:1.5}
   <section class="hero">
     <span class="tag mono">Búsqueda abierta · Remoto</span>
     <h1>Creative<br>Strategist.</h1>
-    <p class="lead">Buscamos un/a Creative Strategist para Cerberus. Esta es la prueba técnica: tres ejercicios que simulan el trabajo real del rol. Tomate el tiempo que necesites y entregá todo al final.</p>
+    <p class="lead">Buscamos un/a Creative Strategist para Cerberus. Esta es la prueba técnica: dos ejercicios que simulan el trabajo real del rol. Tomate el tiempo que necesites y entregá todo al final.</p>
     <div class="meta">
       <div><b>2</b><span class="mono">Pruebas</span></div>
       <div><b>Links</b><span class="mono">Formato de entrega</span></div>
@@ -146,7 +146,7 @@ textarea.inp{min-height:120px;resize:vertical;line-height:1.5}
   <div class="steps">
     <div class="step"><span class="n">01</span><h3>Resolvé las 2 pruebas</h3><p>Cada una evalúa una parte distinta del rol. No hay una única respuesta correcta: queremos ver cómo pensás.</p></div>
     <div class="step"><span class="n">02</span><h3>Cargá tus entregas</h3><p>Subí cada entregable a Drive, Frame.io o el link que uses, y pegá acá los enlaces (dejalos en modo "cualquiera con el link").</p></div>
-    <div class="step"><span class="n">03</span><h3>Entregá todo junto</h3><p>Completá tus datos y tocá "Entregar". Nos llega tu postulación con los tres ejercicios.</p></div>
+    <div class="step"><span class="n">03</span><h3>Entregá todo junto</h3><p>Completá tus datos y tocá "Entregar". Nos llega tu postulación con los dos ejercicios.</p></div>
   </div>
 
   <div class="section-label"><h2>Tus datos</h2><span class="mono">Para contactarte</span></div>
@@ -166,7 +166,7 @@ textarea.inp{min-height:120px;resize:vertical;line-height:1.5}
 
   <div class="section-label" id="enviar"><h2>Entregar</h2><span class="mono">Último paso</span></div>
   <div class="applicant">
-    <p style="color:var(--ink2)">Revisá que tus datos y los links de las tres pruebas estén completos. Al entregar generamos un resumen con todo y lo recibimos.</p>
+    <p style="color:var(--ink2)">Revisá que tus datos y los links de las dos pruebas estén completos. Al entregar generamos un resumen con todo y lo recibimos.</p>
     <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
       <button class="btn primary" id="btnSend">Entregar postulación</button>
       <button class="btn" id="btnCopy">Copiar mis respuestas</button>
@@ -195,8 +195,8 @@ const FORMSPREE_ENDPOINT = "https://formspree.io/f/xeagykdy";
 
 const TESTS = [
   {
-    id:"t2", title:"Prueba 1 — Análisis creativo + dirección (Loom)", sub:"Reaccioná y evaluá 3 videos del equipo",
-    time:"~1 h", tags:["Criterio","Análisis"],
+    id:"t2", title:"Prueba 1 — Análisis creativo + dirección (Loom)", sub:"Reaccioná y evaluá 3 videos de nuestro equipo interno · en español",
+    tags:["Criterio","Análisis","Loom en español"],
     brief:`<h4>Contexto</h4>
       <p>En esta instancia no buscamos que edites ni que produzcas nada nuevo. El objetivo es evaluar tu <b>criterio creativo, sensibilidad estética, capacidad de análisis y claridad para comunicar decisiones audiovisuales.</b></p>
       <p>Te compartimos <b>3 videos producidos por nuestro equipo</b>. Tu tarea es analizarlos y presentar tu evaluación en formato <a href="https://www.loom.com" target="_blank" rel="noopener">Loom</a>.</p>
@@ -209,7 +209,7 @@ const TESTS = [
         <li>Cómo comunicás dirección al equipo.</li>
       </ul>
       <h4>Entregable</h4>
-      <p>Un video en Loom (de 10 a 15 minutos máximo) donde:</p>
+      <p>Un video en Loom <b>en español</b> (de 10 a 15 minutos máximo) donde:</p>
       <ul>
         <li>Reacciones y analices los 3 videos.</li>
         <li>Le pongas una puntuación (ej: 8/10, 9/10, 10/10).</li>
@@ -226,39 +226,34 @@ const TESTS = [
     deliver:"Link a tu Loom con el análisis"
   },
   {
-    id:"t3", title:"Prueba 2 — Estrategia creativa de un producto", sub:"Lumé Skin · skincare DTC para el mercado US",
-    tags:["Estrategia","Ángulos","Testeo"],
+    id:"t3", title:"Prueba 2 — Propuesta publicitaria para una marca", sub:"Marlin Pool Fences · armá un adset nuevo para presentarle al cliente",
+    tags:["Estrategia","Propuesta de ads","Loom en inglés"],
     brief:`<h4>Contexto</h4>
-      <p>En esta prueba no evaluamos ejecución, sino tu <b>pensamiento estratégico</b>: cómo pasás de un producto y unos datos a una apuesta creativa clara para paid social (Meta), antes de que exista el video.</p>
-      <p>Trabajás sobre un cliente ficticio. Con la info de abajo tenés que construir la estrategia creativa desde cero.</p>
-      <h4>El producto — Lumé Skin</h4>
+      <p>Acá queremos ver tu <b>pensamiento estratégico publicitario</b> y, sobre todo, cómo lo presentás. En Cerberus un Creative Strategist no solo piensa ideas: se las defiende al cliente. Te damos poca info a propósito — parte de la prueba es resolver con lo justo.</p>
+      <h4>La marca — Marlin Pool Fences</h4>
       <ul>
-        <li><b>Qué es:</b> un serum de noche (vitamina C + retinal) que promete piel más luminosa y menos líneas finas en 4 semanas.</li>
-        <li><b>Precio:</b> USD 68 el frasco (30 ml). Oferta de lanzamiento: 20% off en la primera compra + envío gratis.</li>
-        <li><b>Mercado:</b> Estados Unidos.</li>
-        <li><b>Audiencia principal:</b> mujeres de 30 a 50, preocupadas por líneas finas, opacidad y "piel cansada".</li>
-        <li><b>Diferencial:</b> fórmula limpia, sin fragancia, apta para piel sensible; retinal (más suave que el retinol tradicional).</li>
-        <li><b>Ángulo que ya se testeó y rindió flojo:</b> "Ingredientes de grado clínico comprobados" — muy centrado en features, cero emoción. Tu trabajo es encontrar ángulos mejores.</li>
+        <li><b>Qué hace:</b> vende e instala cercas de seguridad removibles para piletas, pensadas para que chicos y mascotas no se acerquen al agua sin supervisión. Mercado US.</li>
+        <li><b>El avatar (ya resuelto, te lo damos):</b> padres y madres de 30 a 50 con pileta en casa y chicos chicos (o mascotas). Les preocupan los accidentes en el agua, quieren algo seguro pero que no arruine la estética del patio, y valoran que se instale y se saque fácil.</li>
       </ul>
+      <h4>La situación</h4>
+      <p>Los ads que venían corriendo <b>se fatigaron</b>. Necesitamos aire nuevo. Tu trabajo es armar una <b>propuesta publicitaria</b>: un adset nuevo para que el cliente pueda salir a correr.</p>
       <h4>Qué tenés que entregar</h4>
       <ul>
-        <li><b>Avatar / audiencia:</b> a quién le hablás, sus dolores, deseos y objeciones.</li>
-        <li><b>3 a 5 ángulos</b> de comunicación distintos, con la lógica de por qué cada uno podría funcionar.</li>
-        <li><b>Hooks:</b> 3 por ángulo (los primeros 3 segundos del ad).</li>
-        <li><b>Plan de testeo:</b> qué formato usarías para cada ángulo (UGC, static, cinematic), qué variable aísla cada test y en qué orden los largarías.</li>
-        <li><b>Un concepto desarrollado a fondo</b> (el que más apostarías), con un mini-brief para que producción lo ejecute.</li>
-        <li><b>Métricas:</b> qué mirás para decidir el ganador y cuándo matás un creativo.</li>
+        <li><b>Qué tipos de ads harías</b> para esta marca (formatos / enfoques) y por qué.</li>
+        <li><b>El copy</b> que usarías en cada uno.</li>
+        <li>Todo armado como <b>deck o doc</b> — esa es la propuesta.</li>
+        <li>Un <b>Loom de 5 a 10 min, EN INGLÉS</b>, presentando la propuesta como si se la estuvieras mostrando al cliente: explicá cada idea y por qué creés que es una buena apuesta.</li>
       </ul>
+      <p><b>No te damos</b> ángulos, landing ni assets. Eso lo definís vos — es parte de lo que evaluamos.</p>
       <h4>Qué evaluamos</h4>
       <ul>
-        <li>Profundidad del pensamiento estratégico y entendimiento de la audiencia.</li>
-        <li>Originalidad y solidez de los ángulos.</li>
-        <li>Calidad de los hooks.</li>
-        <li>Claridad del brief y del plan de testeo para el equipo.</li>
+        <li>Capacidad de resolver con poca información.</li>
+        <li>La calidad de la propuesta: los tipos de ads y el copy.</li>
+        <li>Cómo te desenvolvés presentando en inglés frente a un cliente.</li>
       </ul>
       <h4>Formato</h4>
-      <p>Un documento o deck con la estrategia, más un Loom corto (5–10 min) explicando tu razonamiento. Pegá el link de abajo (dejalo en modo "cualquiera con el link").</p>`,
-    deliver:"Link a tu entrega (doc/deck + Loom)"
+      <p>Loom (en inglés) + el deck/doc. Pegá el link de abajo (dejalo en modo "cualquiera con el link").</p>`,
+    deliver:"Link a tu Loom (en inglés) + deck/doc"
   }
 ];
 
