@@ -836,6 +836,7 @@ const edNorm = e => typeof e === 'string' ? { n:e, t:0 } : e;
 const edChip = e => { const x = edNorm(e); return `<span class="ed-chip${x.t?' t':''}">${esc(x.n)}</span>`; };
 const CAPS_C = [[410,340],[1190,340],[410,1010],[1190,1010]];
 const mByName = n => DB.members.find(m => (m.first||'').toLowerCase() === n.toLowerCase());
+const dirPhoto = n => { const b = (DB.bubbles||[]).find(x => (x.name||'').toLowerCase() === n.toLowerCase()); return b ? b.photo : null; };
 function capEditors(c){
   const map = new Map();
   c.projects.forEach(p => p.eds.forEach(e => { const x = edNorm(e); const cur = map.get(x.n); if(cur === undefined) map.set(x.n, x.t?1:0); else if(!x.t) map.set(x.n, 0); }));
@@ -869,7 +870,14 @@ function renderBubbles(){
       const ex = cx + R*Math.cos(a), ey = cy + R*Math.sin(a);
       g += headSVG(ex, ey, hr, ed, accent);
     });
-    g += `<circle cx="${cx}" cy="${cy}" r="62" fill="#111"/><text x="${cx}" y="${cy+2}" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif">${esc(c.dir)}</text><text x="${cx}" y="${cy+24}" text-anchor="middle" font-size="11" font-weight="500" fill="${accent}" font-family="JetBrains Mono,monospace">${n} ED · ${c.projects.length} CL</text>`;
+    const dp = dirPhoto(c.dir);
+    if(dp){
+      const cid = 'dir' + bi;
+      defs += `<clipPath id="${cid}"><circle cx="${cx}" cy="${cy}" r="60"/></clipPath>`;
+      g += `<circle cx="${cx}" cy="${cy}" r="64" fill="#111"/><image href="${dp}" x="${cx-60}" y="${cy-60}" width="120" height="120" preserveAspectRatio="xMidYMid slice" clip-path="url(#${cid})"/><circle cx="${cx}" cy="${cy}" r="62" fill="none" stroke="${accent}" stroke-width="4"/><rect x="${cx-88}" y="${cy+70}" width="176" height="46" rx="23" fill="#111"/><text x="${cx}" y="${cy+90}" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif">${esc(c.dir)}</text><text x="${cx}" y="${cy+107}" text-anchor="middle" font-size="10.5" font-weight="500" fill="${accent}" font-family="JetBrains Mono,monospace">${n} ED · ${c.projects.length} CL</text>`;
+    } else {
+      g += `<circle cx="${cx}" cy="${cy}" r="62" fill="#111"/><text x="${cx}" y="${cy+2}" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif">${esc(c.dir)}</text><text x="${cx}" y="${cy+24}" text-anchor="middle" font-size="11" font-weight="500" fill="${accent}" font-family="JetBrains Mono,monospace">${n} ED · ${c.projects.length} CL</text>`;
+    }
   });
   const clientCards = CAPS.map(c => `<div class="panel" style="padding:16px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="width:9px;height:9px;border-radius:50%;background:${CAPS_ACCENT[c.dir]}"></span><h3 style="margin:0;font-size:16px">${esc(c.dir)}</h3></div><div class="caps-eds">${c.projects.map(p => `<span class="ed-chip"${p.rush?' style="border:1px solid #D8453B22"':''}>${esc(p.name)}</span>`).join('')}</div></div>`).join('');
   const legend = `<div class="caps-legend"><h3>Editores por disciplina</h3><div class="caps-disc">${CAPS_DISC.map(([d, arr]) => `<div class="d"><div class="dh">${esc(d)}</div><div class="caps-eds">${arr.map(edChip).join('')}</div></div>`).join('')}</div><p class="foot"><i><span class="sw"></span> Punteado = tentativo / nuevo a sumar</i></p></div>`;
