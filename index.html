@@ -834,32 +834,51 @@ const CAPS_DISC = [
 ];
 const edNorm = e => typeof e === 'string' ? { n:e, t:0 } : e;
 const edChip = e => { const x = edNorm(e); return `<span class="ed-chip${x.t?' t':''}">${esc(x.n)}</span>`; };
+const CAPS_C = [[410,340],[1190,340],[410,1010],[1190,1010]];
+const mByName = n => DB.members.find(m => (m.first||'').toLowerCase() === n.toLowerCase());
+function capEditors(c){
+  const map = new Map();
+  c.projects.forEach(p => p.eds.forEach(e => { const x = edNorm(e); const cur = map.get(x.n); if(cur === undefined) map.set(x.n, x.t?1:0); else if(!x.t) map.set(x.n, 0); }));
+  return [...map.entries()].map(([n,t]) => ({ n, t }));
+}
+function headSVG(cx, cy, r, ed, accent){
+  const m = mByName(ed.n);
+  const id = 'h' + Math.random().toString(36).slice(2,8);
+  let inner;
+  if(m){ inner = `<clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><image href="${avatar(m)}" x="${cx-r}" y="${cy-r}" width="${r*2}" height="${r*2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`; }
+  else { const ini = ed.n.slice(0,2).toUpperCase(); inner = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#ECECE7"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="${r*0.7}" font-weight="700" fill="#77776F" font-family="Inter Tight,sans-serif">${esc(ini)}</text>`; }
+  const ring = ed.t ? `<circle cx="${cx}" cy="${cy}" r="${r+2}" fill="none" stroke="${accent}" stroke-width="2.5" stroke-dasharray="4 4" opacity=".85"/>` : `<circle cx="${cx}" cy="${cy}" r="${r+2}" fill="none" stroke="${accent}" stroke-width="3"/>`;
+  return `<g opacity="${ed.t?0.78:1}">${inner}${ring}<text x="${cx}" y="${cy+r+16}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#111" font-family="Inter Tight,sans-serif">${esc(ed.n)}</text></g>`;
+}
 function renderBubbles(){
-  const allEds = new Set();
-  let nClients = 0;
-  CAPS.forEach(c => c.projects.forEach(p => { nClients++; p.eds.forEach(e => allEds.add(edNorm(e).n)); }));
-  const cards = CAPS.map(c => `
-    <div class="caps-card" style="--acc:${CAPS_ACCENT[c.dir]||'#111'}">
-      <div class="caps-head"><h3>${esc(c.dir)}</h3><span class="cmeta">${c.projects.length} clientes</span></div>
-      ${c.projects.map(p => `
-        <div class="caps-proj">
-          <p class="caps-pname"><span class="dot${p.rush?' rush':''}"></span>${esc(p.name)}</p>
-          <div class="caps-eds">${p.eds.map(edChip).join('')}</div>
-        </div>`).join('')}
-      ${c.note ? `<p class="caps-note">${esc(c.note)}</p>` : ''}
-    </div>`).join('');
-  const legend = `
-    <div class="caps-legend">
-      <h3>Editores por disciplina</h3>
-      <div class="caps-disc">
-        ${CAPS_DISC.map(([d, arr]) => `<div class="d"><div class="dh">${esc(d)}</div><div class="caps-eds">${arr.map(edChip).join('')}</div></div>`).join('')}
-      </div>
-      <p class="foot"><i><span class="sw"></span> Punteado = tentativo / nuevo a sumar</i><i><span class="dot rush" style="width:8px;height:8px;border-radius:50%;background:#D8453B;display:inline-block"></span> Cliente prioritario</i></p>
-    </div>`;
+  let defs = '', g = '';
+  let totalClients = 0; const allEds = new Set();
+  CAPS.forEach((c, bi) => {
+    const [cx, cy] = CAPS_C[bi]; const eds = capEditors(c); const n = eds.length;
+    const accent = CAPS_ACCENT[c.dir] || '#111';
+    totalClients += c.projects.length; eds.forEach(e => allEds.add(e.n));
+    const R = n > 8 ? 258 : 212, hr = 30;
+    g += `<circle cx="${cx}" cy="${cy}" r="${R+hr+22}" fill="rgba(17,17,17,.02)" stroke="#e6e6e0" stroke-width="2" stroke-dasharray="5 7"/>`;
+    eds.forEach((ed, i) => {
+      const a = -Math.PI/2 + i * 2*Math.PI / Math.max(n,1);
+      const ex = cx + R*Math.cos(a), ey = cy + R*Math.sin(a);
+      g += `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="${accent}" stroke-width="1.5" opacity=".35"/>`;
+    });
+    eds.forEach((ed, i) => {
+      const a = -Math.PI/2 + i * 2*Math.PI / Math.max(n,1);
+      const ex = cx + R*Math.cos(a), ey = cy + R*Math.sin(a);
+      g += headSVG(ex, ey, hr, ed, accent);
+    });
+    g += `<circle cx="${cx}" cy="${cy}" r="62" fill="#111"/><text x="${cx}" y="${cy+2}" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif">${esc(c.dir)}</text><text x="${cx}" y="${cy+24}" text-anchor="middle" font-size="11" font-weight="500" fill="${accent}" font-family="JetBrains Mono,monospace">${n} ED · ${c.projects.length} CL</text>`;
+  });
+  const clientCards = CAPS.map(c => `<div class="panel" style="padding:16px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="width:9px;height:9px;border-radius:50%;background:${CAPS_ACCENT[c.dir]}"></span><h3 style="margin:0;font-size:16px">${esc(c.dir)}</h3></div><div class="caps-eds">${c.projects.map(p => `<span class="ed-chip"${p.rush?' style="border:1px solid #D8453B22"':''}>${esc(p.name)}</span>`).join('')}</div></div>`).join('');
+  const legend = `<div class="caps-legend"><h3>Editores por disciplina</h3><div class="caps-disc">${CAPS_DISC.map(([d, arr]) => `<div class="d"><div class="dh">${esc(d)}</div><div class="caps-eds">${arr.map(edChip).join('')}</div></div>`).join('')}</div><p class="foot"><i><span class="sw"></span> Punteado = tentativo / nuevo a sumar</i></p></div>`;
   return `
-  <div class="page-head"><div><h1>Cápsulas<span>.</span></h1><p>Cada director creativo con sus clientes y los editores asignados a cada uno.</p></div>
-    <div class="counter"><div><b>${CAPS.length}</b><span class="mono">Cápsulas</span></div><div><b>${nClients}</b><span class="mono">Clientes</span></div><div><b>${allEds.size}</b><span class="mono">Editores</span></div></div></div>
-  <div class="caps-grid">${cards}</div>
+  <div class="page-head"><div><h1>Cápsulas<span>.</span></h1><p>Cada director creativo con su equipo de editores alrededor. Punteado = tentativo / nuevo.</p></div>
+    <div class="counter"><div><b>${CAPS.length}</b><span class="mono">Cápsulas</span></div><div><b>${totalClients}</b><span class="mono">Clientes</span></div><div><b>${allEds.size}</b><span class="mono">Editores</span></div></div></div>
+  <div class="panel" style="padding:8px"><svg viewBox="0 0 1600 1350" style="width:100%;height:auto;display:block"><defs>${defs}</defs>${g}</svg></div>
+  <div class="section-title"><h2>Clientes por cápsula</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">${clientCards}</div>
   ${legend}`;
 }
 function bindBubbles(){
