@@ -39,8 +39,8 @@ img{display:block;max-width:100%}
 .login-err{color:#C8352B;font-size:13px;min-height:18px;margin-top:2px}
 /* dogs stage */
 .login-right{background:#050505}
-.dogs-stage{position:absolute;inset:0;overflow:hidden;perspective:1100px}
-.dogs-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform}
+.dogs-stage{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;perspective:1100px}
+.dogs-img{width:100%;height:auto;max-height:100%;object-fit:contain;transform-origin:50% 50%;will-change:transform}
 @media(max-width:860px){.login-screen{grid-template-columns:1fr}.login-right{display:none}}
 .session-chip{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 7px 5px 13px;box-shadow:0 4px 18px rgba(0,0,0,.06);font-size:13px}
 .session-chip b{font-weight:600}
@@ -3088,7 +3088,7 @@ function dogGaze(){
   let tx=0,ty=0,ry=0,rx=0, cx=0,cy=0,cry=0,crx=0, raf=null;
   function tick(){
     cx += (tx-cx)*0.08; cy += (ty-cy)*0.08; cry += (ry-cry)*0.08; crx += (rx-crx)*0.08;
-    img.style.transform = `scale(1.08) translate(${cx}px, ${cy}px) rotateY(${cry}deg) rotateX(${crx}deg)`;
+    img.style.transform = `scale(1.04) translate(${cx}px, ${cy}px) rotateY(${cry}deg) rotateX(${crx}deg)`;
     raf = requestAnimationFrame(tick);
   }
   window.addEventListener('mousemove', e => {
