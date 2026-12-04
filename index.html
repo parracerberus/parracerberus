@@ -430,6 +430,7 @@ textarea.inp{height:auto;min-height:90px;padding:10px 12px;resize:vertical}
           <option value="martin">Martin</option>
           <option value="tom">Tom</option>
           <option value="renzo">Renzo</option>
+          <option value="parra">Parra</option>
         </select>
         <label>Contraseña</label>
         <input id="li-pass" type="password" placeholder="••••••••">
@@ -1397,7 +1398,7 @@ window.addEventListener('hashchange', () => { if(!location.hash.startsWith('#pro
 setInterval(() => { if(!$('#layer').innerHTML && !document.activeElement.matches('input,textarea,select')) route(); }, 60000);
 
 /* ---- Login (client-side) ---- */
-const USERS = { martin:{name:'Martin', pass:'martin2027'}, tom:{name:'Tom', pass:'tom2027'}, renzo:{name:'Renzo', pass:'renzo2027'} };
+const USERS = { martin:{name:'Martin', pass:'martin2027'}, tom:{name:'Tom', pass:'tom2027'}, renzo:{name:'Renzo', pass:'renzo2027'}, parra:{name:'Parra', pass:'uhrftgbvyoyo2'} };
 const AUTH_KEY = 'cerberus-auth';
 function currentUser(){ try{ const u = sessionStorage.getItem(AUTH_KEY); return u && USERS[u] ? u : null; }catch(e){ return null; } }
 function sessionChip(){
