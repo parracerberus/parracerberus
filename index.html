@@ -621,7 +621,7 @@ const I = {
 };
 
 /* ---------- nav ---------- */
-const VIEWS = [['team','Team'],['clients','Clients'],['availability','Availability'],['vacaciones','Vacaciones'],['burbujas','Burbujas'],['admin','Admin'],['cantera','La Cantera']];
+const VIEWS = [['team','Team'],['clients','Clients'],['availability','Availability'],['vacaciones','Vacaciones'],['burbujas','Cápsulas'],['admin','Admin'],['cantera','La Cantera']];
 const MGMT = ['admin','cantera'];
 function renderNav(view){
   const v = byId(UI.viewer) || DB.members[0];
@@ -789,8 +789,8 @@ function renderBubbles(){
       ${(cd || b.photo) ? `<text x="${cx}" y="${cy-84}" text-anchor="middle" font-size="20" font-weight="700" fill="#111" font-family="Inter Tight,sans-serif">${esc(b.name)}</text>` : ''}<rect x="${cx-105}" y="${cy+80}" width="210" height="34" rx="17" fill="#111"/><text x="${cx}" y="${cy+103}" text-anchor="middle" font-size="15" font-weight="600" fill="#fff" font-family="Inter Tight,sans-serif">${n} ${n === 1 ? 'editor' : 'editores'} · ${(b.clients||[]).length} ${(b.clients||[]).length === 1 ? 'cliente' : 'clientes'}</text></g>`;
   });
   return `
-  <div class="page-head"><div><h1>Burbujas<span>.</span></h1><p>Equipos fijos: cada director creativo con sus editores. Arrastrá integrantes desde la izquierda a una burbuja; click en un editor para quitarlo, click en el director para editarlo.</p></div>
-    <div class="counter"><div><b>${assigned.size}</b><span class="mono">Asignados</span></div><div><b>${free.length}</b><span class="mono">Sin burbuja</span></div></div></div>
+  <div class="page-head"><div><h1>Cápsulas<span>.</span></h1><p>Equipos fijos: cada director creativo con sus editores. Arrastrá integrantes desde la izquierda a una cápsula; click en un editor para quitarlo, click en el director para editarlo.</p></div>
+    <div class="counter"><div><b>${assigned.size}</b><span class="mono">Asignados</span></div><div><b>${free.length}</b><span class="mono">Sin cápsula</span></div></div></div>
   <div class="bub-wrap">
     <aside class="bub-side"><h4>Sin asignar</h4><p class="note" style="margin:0 0 10px">${free.length} integrantes</p>
       ${free.map(m => `<div class="bub-item" draggable="true" data-mid="${m.id}"><img src="${avatar(m)}" alt=""><div><b>${esc(fullName(m))}</b><span>${areaLabel(m)}</span></div></div>`).join('') || '<p class="note">Todos asignados.</p>'}
@@ -799,11 +799,11 @@ function renderBubbles(){
       <div style="padding:14px 18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px">${['multimedia', ...DB.areas.map(a => a.id)].filter(k => DB.bubbles.some(b => b.editors.some(id => byId(id) && discOf(byId(id)) === k))).map(k => `<span style="display:inline-flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:50%;background:${discColor(k)}"></i>${discName(k)}</span>`).join('') || '<span class="note" style="margin:0">Asigná editores para ver la distribución por disciplina.</span>'}</div>
     </div>
   </div>
-  <div class="section-title"><h2>Recursos por burbuja</h2><span class="mono">por disciplina principal</span></div>
+  <div class="section-title"><h2>Recursos por cápsula</h2><span class="mono">por disciplina principal</span></div>
   <div class="panel" style="padding:8px;overflow-x:auto"><table class="table"><thead><tr><th>Director</th>${['multimedia', ...DB.areas.map(a => a.id)].map(k => `<th><span style="color:${discColor(k)}">●</span> ${discName(k)}</th>`).join('')}<th>Total</th><th>Clientes</th></tr></thead><tbody>
     ${DB.bubbles.map(b => `<tr><td><b style="font-weight:600">${esc(b.name)}</b></td>${['multimedia', ...DB.areas.map(a => a.id)].map(k => { const c = b.editors.filter(id => byId(id) && discOf(byId(id)) === k).length; return `<td style="${c?'':'color:var(--faint)'}">${c}</td>`; }).join('')}<td><b>${b.editors.length}</b></td><td><b>${(b.clients||[]).length}</b></td></tr>`).join('')}
   </tbody></table></div>
-  <div class="section-title"><h2>Clientes por burbuja</h2><span class="mono">${DB.clients.filter(c => !DB.bubbles.some(b => (b.clients||[]).includes(c.id))).length} sin asignar</span></div>
+  <div class="section-title"><h2>Clientes por cápsula</h2><span class="mono">${DB.clients.filter(c => !DB.bubbles.some(b => (b.clients||[]).includes(c.id))).length} sin asignar</span></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px">${DB.bubbles.map((b,i) => `<div class="panel" style="padding:18px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="margin:0">${esc(b.name)}</h3><button class="btn sm" data-act="bub-edit" data-v="${i}">Asignar clientes</button></div><div class="check-chips">${(b.clients||[]).map(id => { const c = DB.clients.find(x => x.id === id); return c ? `<a class="area-tag" href="#client-${c.id}">${esc(c.name)}</a>` : ''; }).join('') || '<span class="note" style="margin:0">Sin clientes.</span>'}</div></div>`).join('')}</div>
   <div style="display:none"><div>
   </div>`;
@@ -818,15 +818,15 @@ function bindBubbles(){
 }
 function editBubble(i){
   const b = DB.bubbles[i];
-  drawer(`Burbuja ${i+1}`, `
-    <div class="field"><label class="mono">Nombre del director (se muestra en la burbuja)</label><input class="inp" name="name" value="${esc(b.name)}"></div>
-    <div class="field"><label class="mono">Clientes de esta burbuja</label><div class="check-chips">${DB.clients.slice().sort((a,c)=>a.name.localeCompare(c.name)).map(c => { const owner = DB.bubbles.find(x => x !== b && (x.clients||[]).includes(c.id)); const on = (b.clients||[]).includes(c.id); return `<label class="chip ${on?'on':''}" style="cursor:pointer${owner?';opacity:.45':''}" title="${owner ? 'Hoy en ' + esc(owner.name) : ''}"><input type="checkbox" name="clients" value="${c.id}" ${on?'checked':''} hidden onchange="this.parentNode.classList.toggle('on',this.checked)">${esc(c.name)}</label>`; }).join('')}</div><p class="note">Los atenuados ya están en otra burbuja; si los marcás, se mueven acá.</p></div>
-    <p class="note">${b.editors.length} editores en esta burbuja.</p>
-    <button type="button" class="btn danger sm" id="bub-clear">Vaciar burbuja</button>`, fd => {
+  drawer(`Cápsula ${i+1}`, `
+    <div class="field"><label class="mono">Nombre del director (se muestra en la cápsula)</label><input class="inp" name="name" value="${esc(b.name)}"></div>
+    <div class="field"><label class="mono">Clientes de esta cápsula</label><div class="check-chips">${DB.clients.slice().sort((a,c)=>a.name.localeCompare(c.name)).map(c => { const owner = DB.bubbles.find(x => x !== b && (x.clients||[]).includes(c.id)); const on = (b.clients||[]).includes(c.id); return `<label class="chip ${on?'on':''}" style="cursor:pointer${owner?';opacity:.45':''}" title="${owner ? 'Hoy en ' + esc(owner.name) : ''}"><input type="checkbox" name="clients" value="${c.id}" ${on?'checked':''} hidden onchange="this.parentNode.classList.toggle('on',this.checked)">${esc(c.name)}</label>`; }).join('')}</div><p class="note">Los atenuados ya están en otra cápsula; si los marcás, se mueven acá.</p></div>
+    <p class="note">${b.editors.length} editores en esta cápsula.</p>
+    <button type="button" class="btn danger sm" id="bub-clear">Vaciar cápsula</button>`, fd => {
     b.memberId = null; b.name = fd.get('name').trim() || `CD${i+1}`;
     if(b.memberId) DB.bubbles.forEach(x => x.editors = x.editors.filter(y => y !== b.memberId));
     b.clients = fd.getAll('clients'); DB.bubbles.forEach(x => { if(x !== b) x.clients = (x.clients||[]).filter(c => !b.clients.includes(c)); });
-    save(); toast('Burbuja actualizada');
+    save(); toast('Cápsula actualizada');
   });
   $('#bub-clear').onclick = () => { b.editors = []; save(); closeLayer(); route(); };
 }
@@ -865,7 +865,7 @@ function renderClient(id){
   const ps = clientProjects(c).sort((a,b) => b.date.localeCompare(a.date)), mem = clientMembers(c);
   return `
   <a class="back" href="#clients">${I.back} Clients</a>
-  <div class="page-head"><div><span class="mono" style="color:var(--muted)">#${esc(c.channel)}</span><h1 style="margin-top:10px">${esc(c.name)}<span>.</span></h1>${c.id==='content'?'<p>Contenido propio de Cerberus, gestionado como un cliente más.</p>':''}${(() => { const bb = DB.bubbles.find(x => (x.clients||[]).includes(c.id)); return bb ? `<p style="margin-top:10px"><a class="area-tag" href="#burbujas">Burbuja · ${esc(bb.name)}</a></p>` : '<p class="note" style="margin-top:10px">Sin burbuja asignada.</p>'; })()}</div>
+  <div class="page-head"><div><span class="mono" style="color:var(--muted)">#${esc(c.channel)}</span><h1 style="margin-top:10px">${esc(c.name)}<span>.</span></h1>${c.id==='content'?'<p>Contenido propio de Cerberus, gestionado como un cliente más.</p>':''}${(() => { const bb = DB.bubbles.find(x => (x.clients||[]).includes(c.id)); return bb ? `<p style="margin-top:10px"><a class="area-tag" href="#burbujas">Cápsula · ${esc(bb.name)}</a></p>` : '<p class="note" style="margin-top:10px">Sin cápsula asignada.</p>'; })()}</div>
     <div style="display:flex;gap:8px"><button class="btn" data-act="edit-client" data-v="${c.id}">Editar</button><button class="btn primary" data-act="new-project" data-v="${c.id}">${I.plus} Proyecto</button></div></div>
   <div class="section-title" style="margin-top:20px"><h2>Equipo</h2><span class="mono">${mem.length} integrantes</span></div>
   ${mem.length ? `<div class="credits">${mem.map(m => `<div class="credit" data-act="goto-member" data-v="${m.id}"><img src="${avatar(m)}" alt=""><div><h4>${esc(fullName(m))}</h4><p>${areaLabel(m)}</p></div></div>`).join('')}</div>` : '<p class="note">Se completa al cargar proyectos con su equipo.</p>'}
@@ -1377,7 +1377,7 @@ document.addEventListener('click', e => {
     case 'del-member': confirmBox(`Se eliminará a ${esc(fullName(byId(v)))} y se lo quitará de sus proyectos.`, () => { DB.members = DB.members.filter(x => x.id !== v); DB.projects.forEach(p => p.members = p.members.filter(x => x.id !== v)); if(UI.viewer === v) UI.viewer = DB.members[0].id; save(); toast('Integrante eliminado'); }); break;
     case 'new-project': closeLayer(); editProject(null, v); break;
     case 'new-client': editClient(null); break;
-    case 'bub-rm': { DB.bubbles.forEach(x => x.editors = x.editors.filter(y => y !== v)); save(); toast(`${byId(v).first} quitado de la burbuja`); route(); break; }
+    case 'bub-rm': { DB.bubbles.forEach(x => x.editors = x.editors.filter(y => y !== v)); save(); toast(`${byId(v).first} quitado de la cápsula`); route(); break; }
     case 'bub-edit': editBubble(+v); break;
     case 'edit-client': editClient(v); break;
     case 'edit-project': closeLayer(); editProject(v); break;
