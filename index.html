@@ -1179,10 +1179,25 @@ function openProject(id){
 function closeLayer(){ $('#layer').innerHTML = ''; document.body.style.overflow = ''; if(location.hash.startsWith('#project-')) location.hash = UI.lastView; }
 
 /* ---------- AVAILABILITY ---------- */
+function editorProfileVacations(){
+  const out=[];
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(!k || k.indexOf('cerberus-profile-')!==0) continue;
+      const uid=k.slice('cerberus-profile-'.length);
+      const m=byId(uid); if(!m) continue;
+      const p=JSON.parse(localStorage.getItem(k)||'{}');
+      daysToRanges(p.vacDays||[]).forEach(r=>out.push({m, v:{from:r.from, to:r.to, self:true}}));
+    }
+  }catch(e){}
+  return out;
+}
 function renderVacaciones(){
   const at=nowParts();
   const rows=[];
   DB.members.forEach(m=>(m.vacations||[]).forEach(v=>rows.push({m,v})));
+  editorProfileVacations().forEach(r=>rows.push(r));
   rows.sort((a,b)=>a.v.from.localeCompare(b.v.from)||fullName(a.m).localeCompare(fullName(b.m)));
   const upcoming=rows.filter(r=>r.v.to>=at.ymd);
   if(!upcoming.length) return `
@@ -1500,6 +1515,7 @@ function renderProfileEditor(){
       <div class="fact"><span class="mono">Zona horaria</span><span>${esc(tzName(m.tz))} · ${gmt(m.tz||TZ)}</span></div>
       <div class="fact"><span class="mono">Días laborales</span><span>${workDays.join(', ')||'—'}</span></div>
       <div class="fact"><span class="mono">Días OFF</span><span>${offDays.join(', ')||'—'}</span></div>
+      <div class="fact"><span class="mono">Proyecto actual</span><span style="color:var(--muted)">—<br><span style="font-size:11.5px">Se sincroniza con Asana</span></span></div>
       ${nextVac?`<div class="fact"><span class="mono">Próximas vacaciones</span><span>${fmtShort(nextVac.from)} → ${fmtShort(nextVac.to)}</span></div>`:''}`;
   }
   return `
