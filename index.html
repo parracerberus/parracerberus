@@ -342,6 +342,48 @@ textarea.inp{height:auto;min-height:90px;padding:10px 12px;resize:vertical}
 .caps-legend .foot{font-size:11.5px;color:var(--muted);margin:16px 0 0;display:flex;gap:16px;flex-wrap:wrap}
 .caps-legend .foot i{font-style:normal;display:inline-flex;align-items:center;gap:6px}
 .caps-legend .foot .sw{width:22px;height:0;border-top:1px dashed #c7c7bf;display:inline-block}
+/* ONBOARDING */
+.onb-hero{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center;background:var(--ink);border-radius:20px;padding:36px;margin-bottom:12px}
+.onb-hero-txt .mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9a9a92}
+.onb-hero-txt h2{font-size:40px;font-weight:700;letter-spacing:-.02em;color:#fff;margin:10px 0 14px;line-height:1}
+.onb-hero-txt p{color:#b9b9b1;font-size:14.5px;line-height:1.55;margin:0}
+.onb-video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.onb-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.onb-team{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.onb-person{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.onb-ph{width:66px;height:66px;border-radius:50%;overflow:hidden;background:#ECECE7;margin-bottom:14px;display:grid;place-items:center}
+.onb-ph img{width:100%;height:100%;object-fit:cover}
+.onb-ini{font-family:var(--mono);font-weight:700;color:#77776F;font-size:18px}
+.onb-prole{font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.onb-pname{font-size:19px;font-weight:700;letter-spacing:-.01em;margin:2px 0 8px}
+.onb-person p{font-size:13px;line-height:1.5;color:var(--ink2);margin:0}
+.onb-person p.onb-cd{color:var(--muted)}
+.onb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.onb-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+.onb-card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.onb-card h4{font-size:15.5px;font-weight:600;margin:0}
+.onb-card p{font-size:13px;line-height:1.5;color:var(--ink2);margin:0}
+.onb-star{color:#E0A202}
+.onb-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);background:var(--hover);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.onb-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:11px}
+.onb-link{font-size:12.5px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line)}
+.onb-link:hover{border-color:var(--ink)}
+.onb-num{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;margin-bottom:10px}
+.onb-lead{font-size:14.5px;line-height:1.6;color:var(--ink2);max-width:760px;margin:-4px 0 4px}
+.onb-rule{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:16px;padding:24px}
+.onb-rule p{font-size:15px;line-height:1.6;margin:0 0 14px}
+.onb-rule p:last-child{margin:0}
+.onb-rule-note{color:var(--ink2);font-size:13.5px !important;padding-top:14px;border-top:1px solid var(--line2)}
+.onb-card-link{display:block;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.onb-card-link:hover{border-color:var(--ink);transform:translateY(-2px)}
+.onb-card-link h4{margin:9px 0 6px}
+.onb-go{display:inline-block;margin-top:11px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.onb-trainings{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--ink);border-radius:18px;padding:28px 30px}
+.onb-trainings .onb-tag{background:rgba(255,255,255,.1);color:#cfcfc7}
+.onb-trainings h3{color:#fff;font-size:22px;font-weight:700;margin:10px 0 8px}
+.onb-trainings p{color:#b9b9b1;font-size:14px;line-height:1.55;margin:0;max-width:640px}
+.onb-trainings .btn{background:#fff;color:#111;border:none;white-space:nowrap;flex:none}
+@media(max-width:760px){.onb-hero{grid-template-columns:1fr}}
 .bub-wrap{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:start}
 .bub-side{position:sticky;top:80px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;max-height:calc(100vh - 110px);overflow:auto}
 .bub-side h4{font-size:14px;font-weight:600;margin-bottom:2px}
@@ -644,7 +686,7 @@ const I = {
 };
 
 /* ---------- nav ---------- */
-const VIEWS = [['team','Team'],['burbujas','Cápsulas'],['clients','Clients'],['availability','Availability'],['vacaciones','Vacaciones'],['admin','Admin'],['cantera','La Cantera']];
+const VIEWS = [['team','Team'],['burbujas','Cápsulas'],['clients','Clients'],['availability','Availability'],['vacaciones','Vacaciones'],['onboarding','Onboarding'],['admin','Admin'],['cantera','La Cantera']];
 const MGMT = ['admin','cantera'];
 function renderNav(view){
   const v = byId(UI.viewer) || DB.members[0];
@@ -1170,6 +1212,96 @@ function renderManage(id){
   </div>`;
 }
 
+/* ---------- ONBOARDING ---------- */
+const ONB_TEAM = [
+  { role:'Founder & CEO', name:'Martín', star:1, desc:'El creador de toda la empresa. En su momento ocupó cada uno de los roles — por eso entiende mejor que nadie cómo funciona Cerberus por dentro. Cualquier cosa que puedas aprender de su lado es oro.' },
+  { role:'Head of Operations', name:'Tom', desc:'Todo lo operativo pasa por Tom: asignaciones, deadlines, acceso a plataformas. Es el nexo entre vos y el equipo de dirección.' },
+  { role:'Head of Talent', name:'Parra', desc:'Tu referente para todo lo relacionado a tu puesto. Dudas sobre tu rol, condiciones de trabajo o cualquier tema corporativo — Parra es el indicado.' },
+  { role:'Creative Director', name:'Goldin', cd:1 },
+  { role:'Creative Director', name:'Pit', cd:1 },
+  { role:'Creative Director', name:'Sol', cd:1 },
+];
+const ONB_TOOLS = [
+  { n:'Slack', d:'Tu herramienta principal de comunicación. El brief, las dudas, los avances y el feedback rápido pasan todos por acá.' },
+  { n:'LastPass', d:'Gestor de contraseñas del equipo. Acá encontrás los accesos a todas las plataformas.', links:[['Ver guía','https://app.notion.com/p/cerberusinc/LASTPASS-GUIDE-30488eb6622480f0b323fed9774252a8']] },
+  { n:'Frame.io', d:'Donde subís tus entregas para revisión. El CD deja comentarios con marca de tiempo directo sobre el video.', links:[['Abrir Frame.io','https://next.frame.io/'],['Guía de orden','https://app.notion.com/p/cerberusinc/FRAME-IO-ORDEN-Y-TRAINING-30488eb66224809ebc1ffb5cf3e7a0f6']] },
+  { n:'Google Drive', tag:'editors@cerberus.inc', d:'Todos los archivos del proyecto: assets, project files, versiones. Siempre organizado por carpeta de cliente.' },
+  { n:'Loom', tag:'editors@cerberus.inc', d:'Prácticamente todo brief viene con un Loom. Si algo no quedó claro después de verlo, preguntá — no hay preguntas tontas.' },
+];
+const ONB_PROD = [
+  { n:'Cinematic Ads', star:1, d:'Nuestro producto flagship. Elite level. Editing avanzado, 3D, filmación, animaciones custom.', links:[['Ver ejemplos','https://f.io/HDz5DKaF']] },
+  { n:'Premium Ads', d:'Ads de alta calidad que paran el scroll. Color grading, VO, sound FX.', links:[['Ver ejemplos','https://f.io/eew21oTT']] },
+  { n:'Animaciones 2D', d:'Motion graphics y animaciones 2D completamente custom.', links:[['Ver ejemplos','https://f.io/qWs4GRGY']] },
+  { n:'Animaciones 3D', d:'Full 3D modeling, texturing, lighting, camera, environments.', links:[['Ver ejemplos','https://f.io/MURjFdDJ']] },
+  { n:'Basic Organic Video', d:'Videos para volumen en redes. Montage, captions, B-rolls, música.', links:[['Ver ejemplos','https://f.io/OM2G1m8jN']] },
+  { n:'Basic Video Ads', d:'Alta rotación para performance testing. Sales-driven, color, sound.', links:[['Ver ejemplos','https://f.io/kaFAnUL2']] },
+  { n:'Static Image Ads', d:'Statics para testeo rápido. Graphic design, copy A/B.', links:[['Ver ejemplos','https://f.io/IUV7y_Ha']] },
+  { n:'Long Form Videos', d:'YouTube, podcasts, VSLs, eventos.', links:[['Basic','https://f.io/Rbn9e_jc'],['Podcast','https://f.io/Cb2MBGxW'],['Advanced','https://f.io/mHnk3bD0']] },
+  { n:'Highly Edited VSL', d:'Video Sales Letters de alta edición. Hasta 20min.', links:[['Ver ejemplos','https://f.io/tab1Da2d']] },
+  { n:'Trailer Videos', d:'Alta energía para portfolio, event recap o hype de producto.', links:[['Ver ejemplos','https://f.io/psh73e00']] },
+];
+const ONB_EXPECT = [
+  { t:'Comunicación diaria', d:'Todos los días tiene que haber contacto. Un mensaje, un avance, una actualización de en qué estás. No importa si es poco — lo que importa es que el equipo sepa que el proyecto está avanzando.' },
+  { t:'Mostrar progreso diario', d:'No esperamos perfección desde el primer envío. Sí esperamos que mandes versiones intermedias para poder corregir el rumbo temprano. Es mucho más fácil ajustar a tiempo que rehacer todo al final.' },
+  { t:'Respetá los deadlines', d:'Los deadlines los define el CD responsable del proyecto. Si ves que no llegás, avisá con anticipación — siempre hay forma de reorganizarnos si lo sabemos con tiempo.' },
+  { t:'Autonomía y proactividad', d:'Asumimos que sos un profesional con capacidad de resolver problemas. Podés apoyarte en el equipo, pero contamos con que vas a avanzar sin micromanagement. Si no entendés algo, decilo apenas lo notés. Si no sabés hacer algo, comunicalo de antemano.' },
+];
+const ONB_INSPO = [
+  { tag:'⭐ Nuestro portfolio', n:'Portfolio Cerberus', d:'El estándar de calidad al que apuntamos. Antes de entregar algo, medilo contra esto.', url:'https://f.io/TvIM39JA' },
+  { tag:'⭐ Curada por el equipo', n:'Cerberus Ads Library', d:'Nuestra librería propia de referencias curada por el equipo, vía Foreplay. Los mejores ejemplos de ads de alta performance.', url:'https://app.foreplay.co/share/boards/9ZUKepXVwXTr8N3iRZZt' },
+  { tag:'Cinematográfica', n:'Frameset', d:'Los mejores shots están acá. Primera parada siempre.', url:'https://frameset.app/' },
+  { tag:'La clásica', n:'Pinterest', d:'La vieja confiable. Rápida y amplia para referencias de cualquier estilo.', url:'https://ar.pinterest.com/' },
+  { tag:'Recurso extra', n:'Cosmos', d:'Ideal para cuando ya agotaste otras fuentes.', url:'https://www.cosmos.so/' },
+  { tag:'Técnica visual', n:'Eyecanddy', d:'Para encontrar el tratamiento exacto de un shot o transición.', url:'https://eyecannndy.com/' },
+];
+function onbCard(o){
+  const links = (o.links||[]).map(([t,u]) => `<a class="onb-link" href="${u}" target="_blank" rel="noopener">${esc(t)} →</a>`).join('');
+  return `<div class="onb-card"><div class="onb-card-h"><h4>${esc(o.n)}${o.star?' <span class="onb-star">★</span>':''}</h4>${o.tag?`<span class="onb-tag">${esc(o.tag)}</span>`:''}</div><p>${esc(o.d)}</p>${links?`<div class="onb-links">${links}</div>`:''}</div>`;
+}
+function renderOnboarding(){
+  const team = ONB_TEAM.map(p => {
+    const m = mByName(p.name);
+    const pic = m ? `<img src="${avatar(m)}" alt="">` : (dirPhoto(p.name) ? `<img src="${dirPhoto(p.name)}" alt="">` : `<span class="onb-ini">${esc(p.name.slice(0,2).toUpperCase())}</span>`);
+    return `<div class="onb-person"><div class="onb-ph">${pic}</div><div class="onb-prole">${p.star?'⭐ ':''}${esc(p.role)}</div><div class="onb-pname">${esc(p.name)}</div>${p.desc?`<p>${esc(p.desc)}</p>`:'<p class="onb-cd">Los Creative Directors aseguran calidad y tiempos de cada proyecto, trabajando con vos mano a mano en el día a día.</p>'}</div>`;
+  }).join('');
+  return `
+  <div class="page-head"><div><h1>Onboarding<span>.</span></h1><p>Todo lo que necesitás para arrancar en Cerberus: el equipo, las herramientas, nuestro producto y qué esperamos de vos.</p></div></div>
+
+  <div class="onb-hero">
+    <div class="onb-hero-txt"><span class="mono">Creatives Onboarding</span><h2>Welcome to Cerberus.</h2><p>Antes de empezar a trabajar juntos, queremos mostrarte cómo llegar a ser parte de nuestro equipo con los mejores proyectos, compensación y habilidades audiovisuales.</p></div>
+    <div class="onb-video"><iframe src="https://www.youtube-nocookie.com/embed/oWlgGkfH07c" title="Guía para crecer en Cerberus" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  </div>
+
+  <div class="section-title"><h2>El equipo</h2><span class="mono">01</span></div>
+  <div class="onb-team">${team}</div>
+
+  <div class="section-title"><h2>Empezar a trabajar juntos</h2><span class="mono">02 · herramientas</span></div>
+  <div class="onb-grid">${ONB_TOOLS.map(onbCard).join('')}</div>
+
+  <div class="section-title"><h2>Nuestro producto</h2><span class="mono">03 · categorías</span></div>
+  <div class="onb-grid">${ONB_PROD.map(onbCard).join('')}</div>
+
+  <div class="section-title"><h2>Qué esperamos de vos</h2><span class="mono">04</span></div>
+  <p class="onb-lead">Lo más importante es que seas <b>responsivo y proactivo</b>. No hace falta que estés conectado 24/7, pero sí que tengas el menor tiempo de respuesta posible para arrancar rápido.</p>
+  <div class="onb-grid">${ONB_EXPECT.map((e,i) => `<div class="onb-card"><div class="onb-num">${i+1}</div><h4>${esc(e.t)}</h4><p>${esc(e.d)}</p></div>`).join('')}</div>
+
+  <div class="section-title"><h2>Nuestra única regla</h2><span class="mono">05</span></div>
+  <div class="onb-rule">
+    <p><b>Resultados por sobre horarios.</b> Lo que importa es llegar a los objetivos por cliente y que estén contentos con el contenido. Una vez cubierto eso, tenés 100% libertad de trabajar a tu propio tiempo y horario. No hay horario fijo ni control de presencia — hay resultados.</p>
+    <p class="onb-rule-note"><b>Asíncrono ≠ silencio.</b> Trabajar a tu tiempo no significa desaparecer. Todos los días esperamos un avance, un update, una señal de vida. Un día entero sin comunicación no es aceptable, sea cual sea tu horario.</p>
+  </div>
+
+  <div class="section-title"><h2>Fuentes de inspo</h2><span class="mono">06</span></div>
+  <p class="onb-lead">Una refe vale más que mil palabras. Antes de arrancar un proyecto, buscá algo que muestre hacia dónde va.</p>
+  <div class="onb-grid">${ONB_INSPO.map(o => `<a class="onb-card onb-card-link" href="${o.url}" target="_blank" rel="noopener"><span class="onb-tag">${esc(o.tag)}</span><h4>${esc(o.n)}</h4><p>${esc(o.d)}</p><span class="onb-go">Abrir →</span></a>`).join('')}</div>
+
+  <div class="section-title"><h2>Trainings</h2><span class="mono">07</span></div>
+  <div class="onb-trainings">
+    <div><span class="onb-tag">Notion · Hub de recursos del equipo</span><h3>For Creatives — Cerberus</h3><p>Trainings grabados por miembros del equipo, cada uno con su especialización: desde fundamentos de edición hasta cinematics, copy y AI. No es material genérico — es lo que realmente usamos y esperamos que domines.</p></div>
+    <a class="btn" href="https://app.notion.com/p/cerberusinc/For-Creatives-30488eb6622480d2a33eecd6ff5b8a55?source=copy_link" target="_blank" rel="noopener">Entrar al hub →</a>
+  </div>`;
+}
+
 /* ---------- ADMIN ---------- */
 function renderAdmin(){
   if(!UI.asAdmin) return `<div class="lock"><h2>Solo administradores</h2><p class="note">Cambiá a "Admin" arriba a la derecha para ver el panel (en la app real lo define tu rol).</p></div>`;
@@ -1395,7 +1527,7 @@ function route(){
   if(!isProj && $('.modal')){ $('#layer').innerHTML = ''; document.body.style.overflow = ''; }
   const base = isProj ? UI.lastView : h;
   if(!isProj) UI.lastView = h;
-  const R = { burbujas:renderBubbles, team:renderTeam, clients:renderClients, projects:renderClients, availability:renderAvailability, vacaciones:renderVacaciones, admin:renderAdmin, cantera:renderCantera };
+  const R = { burbujas:renderBubbles, team:renderTeam, clients:renderClients, projects:renderClients, availability:renderAvailability, vacaciones:renderVacaciones, onboarding:renderOnboarding, admin:renderAdmin, cantera:renderCantera };
   let view, html;
   if(base.startsWith('client-')){ view = 'clients'; html = renderClient(base.slice(7)); }
   else if(base.startsWith('manage-')){ view = 'availability'; UI.target = base.slice(7); html = renderManage(UI.target); }
