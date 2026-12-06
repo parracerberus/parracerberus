@@ -490,13 +490,7 @@ textarea.inp{height:auto;min-height:90px;padding:10px 12px;resize:vertical}
       <p class="sub">Directorio interno · Cerberus</p>
       <form id="login-form" autocomplete="off">
         <label>Usuario</label>
-        <select id="li-user">
-          <option value="">Elegí tu usuario</option>
-          <option value="martin">Martin</option>
-          <option value="tom">Tom</option>
-          <option value="renzo">Renzo</option>
-          <option value="parra">Parra</option>
-        </select>
+        <input id="li-user" type="text" placeholder="Tu usuario" autocomplete="username" autocapitalize="off" spellcheck="false">
         <label>Contraseña</label>
         <input id="li-pass" type="password" placeholder="••••••••">
         <button type="submit">Entrar</button>
@@ -1652,8 +1646,8 @@ function initLogin(){
   const form = document.getElementById('login-form'), err = document.getElementById('li-err');
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const u = document.getElementById('li-user').value, p = document.getElementById('li-pass').value;
-    if(!u){ err.textContent = 'Elegí tu usuario.'; return; }
+    const u = document.getElementById('li-user').value.trim().toLowerCase(), p = document.getElementById('li-pass').value;
+    if(!u){ err.textContent = 'Ingresá tu usuario.'; return; }
     if(!USERS[u] || USERS[u].pass !== p){ err.textContent = 'Usuario o contraseña incorrectos.'; return; }
     try{ sessionStorage.setItem(AUTH_KEY, u); }catch(e){}
     startApp();
