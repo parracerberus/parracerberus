@@ -361,6 +361,8 @@ textarea.inp{height:auto;min-height:90px;padding:10px 12px;resize:vertical}
 .onb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .onb-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
 .onb-card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.onb-hl{display:flex;align-items:center;gap:9px;min-width:0}
+.onb-ico{width:26px;height:26px;flex:none;display:block}
 .onb-card h4{font-size:15.5px;font-weight:600;margin:0}
 .onb-card p{font-size:13px;line-height:1.5;color:var(--ink2);margin:0}
 .onb-star{color:#E0A202}
@@ -1219,12 +1221,19 @@ const ONB_TEAM = [
   { role:'Creative Director', name:'Pit', cd:1 },
   { role:'Creative Director', name:'Sol', cd:1 },
 ];
+const ONB_ICON = {
+  slack:`<svg class="onb-ico" viewBox="0 0 24 24"><path d="M5 15a2 2 0 1 1-2-2h2v2Zm1 0a2 2 0 1 1 4 0v5a2 2 0 1 1-4 0v-5Z" fill="#E01E5A"/><path d="M9 5a2 2 0 1 1 2-2v2H9Zm0 1a2 2 0 1 1 0 4H4a2 2 0 1 1 0-4h5Z" fill="#36C5F0"/><path d="M19 9a2 2 0 1 1 2 2h-2V9Zm-1 0a2 2 0 1 1-4 0V4a2 2 0 1 1 4 0v5Z" fill="#2EB67D"/><path d="M15 19a2 2 0 1 1-2 2v-2h2Zm0-1a2 2 0 1 1 0-4h5a2 2 0 1 1 0 4h-5Z" fill="#ECB22E"/></svg>`,
+  lastpass:`<svg class="onb-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#D32D27"/><g fill="#fff"><circle cx="7" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="17" cy="12" r="1.6"/></g></svg>`,
+  frame:`<svg class="onb-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#121212"/><rect x="6" y="6" width="5" height="5" rx="1.2" fill="#5B53FF"/><rect x="13" y="6" width="5" height="5" rx="1.2" fill="#2BB3FF"/><rect x="6" y="13" width="5" height="5" rx="1.2" fill="#2BB3FF"/><rect x="13" y="13" width="5" height="5" rx="1.2" fill="#5B53FF"/></svg>`,
+  drive:`<svg class="onb-ico" viewBox="0 0 87.3 78"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44c-.8 1.4-1.2 2.95-1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>`,
+  loom:`<svg class="onb-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#625DF5"/><g fill="#fff"><circle cx="12" cy="7" r="1.9"/><circle cx="12" cy="17" r="1.9"/><circle cx="7" cy="12" r="1.9"/><circle cx="17" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.5"/></g></svg>`,
+};
 const ONB_TOOLS = [
-  { n:'Slack', d:'Tu herramienta principal de comunicación. El brief, las dudas, los avances y el feedback rápido pasan todos por acá.' },
-  { n:'LastPass', d:'Gestor de contraseñas del equipo. Acá encontrás los accesos a todas las plataformas.', links:[['Ver guía','https://app.notion.com/p/cerberusinc/LASTPASS-GUIDE-30488eb6622480f0b323fed9774252a8']] },
-  { n:'Frame.io', d:'Donde subís tus entregas para revisión. El CD deja comentarios con marca de tiempo directo sobre el video.', links:[['Abrir Frame.io','https://next.frame.io/'],['Guía de orden','https://app.notion.com/p/cerberusinc/FRAME-IO-ORDEN-Y-TRAINING-30488eb66224809ebc1ffb5cf3e7a0f6']] },
-  { n:'Google Drive', tag:'editors@cerberus.inc', d:'Todos los archivos del proyecto: assets, project files, versiones. Siempre organizado por carpeta de cliente.' },
-  { n:'Loom', tag:'editors@cerberus.inc', d:'Prácticamente todo brief viene con un Loom. Si algo no quedó claro después de verlo, preguntá — no hay preguntas tontas.' },
+  { n:'Slack', icon:ONB_ICON.slack, d:'Tu herramienta principal de comunicación. El brief, las dudas, los avances y el feedback rápido pasan todos por acá.' },
+  { n:'LastPass', icon:ONB_ICON.lastpass, d:'Gestor de contraseñas del equipo. Acá encontrás los accesos a todas las plataformas.', links:[['Ver guía','https://app.notion.com/p/cerberusinc/LASTPASS-GUIDE-30488eb6622480f0b323fed9774252a8']] },
+  { n:'Frame.io', icon:ONB_ICON.frame, d:'Donde subís tus entregas para revisión. El CD deja comentarios con marca de tiempo directo sobre el video.', links:[['Abrir Frame.io','https://next.frame.io/'],['Guía de orden','https://app.notion.com/p/cerberusinc/FRAME-IO-ORDEN-Y-TRAINING-30488eb66224809ebc1ffb5cf3e7a0f6']] },
+  { n:'Google Drive', icon:ONB_ICON.drive, tag:'editors@cerberus.inc', d:'Todos los archivos del proyecto: assets, project files, versiones. Siempre organizado por carpeta de cliente.' },
+  { n:'Loom', icon:ONB_ICON.loom, tag:'editors@cerberus.inc', d:'Prácticamente todo brief viene con un Loom. Si algo no quedó claro después de verlo, preguntá — no hay preguntas tontas.' },
 ];
 const ONB_PROD = [
   { n:'Cinematic Ads', star:1, d:'Nuestro producto flagship. Elite level. Editing avanzado, 3D, filmación, animaciones custom.', links:[['Ver ejemplos','https://f.io/HDz5DKaF']] },
@@ -1254,7 +1263,7 @@ const ONB_INSPO = [
 ];
 function onbCard(o){
   const links = (o.links||[]).map(([t,u]) => `<a class="onb-link" href="${u}" target="_blank" rel="noopener">${esc(t)} →</a>`).join('');
-  return `<div class="onb-card"><div class="onb-card-h"><h4>${esc(o.n)}${o.star?' <span class="onb-star">★</span>':''}</h4>${o.tag?`<span class="onb-tag">${esc(o.tag)}</span>`:''}</div><p>${esc(o.d)}</p>${links?`<div class="onb-links">${links}</div>`:''}</div>`;
+  return `<div class="onb-card"><div class="onb-card-h"><div class="onb-hl">${o.icon||''}<h4>${esc(o.n)}${o.star?' <span class="onb-star">★</span>':''}</h4></div>${o.tag?`<span class="onb-tag">${esc(o.tag)}</span>`:''}</div><p>${esc(o.d)}</p>${links?`<div class="onb-links">${links}</div>`:''}</div>`;
 }
 function renderOnboarding(){
   const team = ONB_TEAM.map(p => {
