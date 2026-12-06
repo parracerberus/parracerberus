@@ -359,6 +359,29 @@ textarea.inp{height:auto;min-height:90px;padding:10px 12px;resize:vertical}
 .onb-person p{font-size:13px;line-height:1.5;color:var(--ink2);margin:0}
 .onb-person p.onb-cd{color:var(--muted)}
 .onb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+/* producto pro */
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:14px}
+.prod-tile{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.prod-tile:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.09)}
+.prod-tile.flag{grid-column:span 2}
+.prod-top{position:relative;height:92px;background:#121212;display:flex;align-items:flex-start;justify-content:space-between;padding:12px 14px;overflow:hidden}
+.prod-top.flag{background:radial-gradient(120% 140% at 0% 0%, #e0392f 0%, #8f140d 60%, #4d0a06 100%)}
+.prod-num{font-family:var(--mono);font-size:42px;font-weight:700;line-height:.8;color:rgba(255,255,255,.12);letter-spacing:-.02em}
+.prod-top.flag .prod-num{color:rgba(255,255,255,.22)}
+.prod-top-b{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.prod-tier{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.28);padding:3px 8px;border-radius:999px}
+.prod-play{width:30px;height:30px;display:block;opacity:.9;transition:transform .18s}
+.prod-play svg{width:100%;height:100%}
+.prod-tile:hover .prod-play{transform:scale(1.12)}
+.prod-body{padding:15px 16px 4px;flex:1}
+.prod-body h4{font-size:16px;font-weight:600;margin:0 0 5px;letter-spacing:-.01em}
+.prod-body p{font-size:12.5px;line-height:1.5;color:var(--ink2);margin:0}
+.prod-go{display:block;padding:12px 16px 15px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.prod-tile:hover .prod-go{color:#D8453B}
+.prod-chips{display:flex;flex-wrap:wrap;gap:7px;padding:12px 16px 15px}
+.prod-chip{font-size:11.5px;font-weight:600;color:var(--ink);background:var(--hover);padding:5px 11px;border-radius:999px;text-decoration:none;transition:background .15s}
+.prod-chip:hover{background:var(--ink);color:#fff}
+@media(max-width:560px){.prod-tile.flag{grid-column:span 1}}
 .onb-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
 .onb-card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .onb-hl{display:flex;align-items:center;gap:9px;min-width:0}
@@ -1236,17 +1259,28 @@ const ONB_TOOLS = [
   { n:'Loom', icon:ONB_ICON.loom, tag:'editors@cerberus.inc', d:'Prácticamente todo brief viene con un Loom. Si algo no quedó claro después de verlo, preguntá — no hay preguntas tontas.' },
 ];
 const ONB_PROD = [
-  { n:'Cinematic Ads', star:1, d:'Nuestro producto flagship. Elite level. Editing avanzado, 3D, filmación, animaciones custom.', links:[['Ver ejemplos','https://f.io/HDz5DKaF']] },
-  { n:'Premium Ads', d:'Ads de alta calidad que paran el scroll. Color grading, VO, sound FX.', links:[['Ver ejemplos','https://f.io/eew21oTT']] },
-  { n:'Animaciones 2D', d:'Motion graphics y animaciones 2D completamente custom.', links:[['Ver ejemplos','https://f.io/qWs4GRGY']] },
-  { n:'Animaciones 3D', d:'Full 3D modeling, texturing, lighting, camera, environments.', links:[['Ver ejemplos','https://f.io/MURjFdDJ']] },
-  { n:'Basic Organic Video', d:'Videos para volumen en redes. Montage, captions, B-rolls, música.', links:[['Ver ejemplos','https://f.io/OM2G1m8jN']] },
-  { n:'Basic Video Ads', d:'Alta rotación para performance testing. Sales-driven, color, sound.', links:[['Ver ejemplos','https://f.io/kaFAnUL2']] },
-  { n:'Static Image Ads', d:'Statics para testeo rápido. Graphic design, copy A/B.', links:[['Ver ejemplos','https://f.io/IUV7y_Ha']] },
-  { n:'Long Form Videos', d:'YouTube, podcasts, VSLs, eventos.', links:[['Basic','https://f.io/Rbn9e_jc'],['Podcast','https://f.io/Cb2MBGxW'],['Advanced','https://f.io/mHnk3bD0']] },
-  { n:'Highly Edited VSL', d:'Video Sales Letters de alta edición. Hasta 20min.', links:[['Ver ejemplos','https://f.io/tab1Da2d']] },
-  { n:'Trailer Videos', d:'Alta energía para portfolio, event recap o hype de producto.', links:[['Ver ejemplos','https://f.io/psh73e00']] },
+  { n:'Cinematic Ads', flag:1, tier:'Flagship', d:'Nuestro producto flagship. Elite level. Editing avanzado, 3D, filmación, animaciones custom.', links:[['Ver ejemplos','https://f.io/HDz5DKaF']] },
+  { n:'Premium Ads', tier:'Premium', d:'Ads de alta calidad que paran el scroll. Color grading, VO, sound FX.', links:[['Ver ejemplos','https://f.io/eew21oTT']] },
+  { n:'Animaciones 2D', tier:'Premium', d:'Motion graphics y animaciones 2D completamente custom.', links:[['Ver ejemplos','https://f.io/qWs4GRGY']] },
+  { n:'Animaciones 3D', tier:'Premium', d:'Full 3D modeling, texturing, lighting, camera, environments.', links:[['Ver ejemplos','https://f.io/MURjFdDJ']] },
+  { n:'Highly Edited VSL', tier:'Advanced', d:'Video Sales Letters de alta edición. Hasta 20min.', links:[['Ver ejemplos','https://f.io/tab1Da2d']] },
+  { n:'Long Form Videos', tier:'Advanced', d:'YouTube, podcasts, VSLs, eventos.', links:[['Basic','https://f.io/Rbn9e_jc'],['Podcast','https://f.io/Cb2MBGxW'],['Advanced','https://f.io/mHnk3bD0']] },
+  { n:'Trailer Videos', tier:'Advanced', d:'Alta energía para portfolio, event recap o hype de producto.', links:[['Ver ejemplos','https://f.io/psh73e00']] },
+  { n:'Basic Organic Video', tier:'Basic', d:'Videos para volumen en redes. Montage, captions, B-rolls, música.', links:[['Ver ejemplos','https://f.io/OM2G1m8jN']] },
+  { n:'Basic Video Ads', tier:'Basic', d:'Alta rotación para performance testing. Sales-driven, color, sound.', links:[['Ver ejemplos','https://f.io/kaFAnUL2']] },
+  { n:'Static Image Ads', tier:'Basic', d:'Statics para testeo rápido. Graphic design, copy A/B.', links:[['Ver ejemplos','https://f.io/IUV7y_Ha']] },
 ];
+function prodTile(o, i){
+  const idx = String(i+1).padStart(2,'0');
+  const play = `<span class="prod-play"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.14)"/><path d="M10 8.5v7l6-3.5-6-3.5Z" fill="#fff"/></svg></span>`;
+  const top = `<div class="prod-top${o.flag?' flag':''}"><span class="prod-num">${idx}</span><div class="prod-top-b"><span class="prod-tier">${esc(o.tier||'')}</span>${play}</div></div>`;
+  const body = `<div class="prod-body"><h4>${esc(o.n)}</h4><p>${esc(o.d)}</p>`;
+  if(o.links && o.links.length === 1){
+    return `<a class="prod-tile${o.flag?' flag':''}" href="${o.links[0][1]}" target="_blank" rel="noopener">${top}${body}<span class="prod-go">Ver ejemplos →</span></div></a>`;
+  }
+  const chips = (o.links||[]).map(([t,u]) => `<a class="prod-chip" href="${u}" target="_blank" rel="noopener">${esc(t)} →</a>`).join('');
+  return `<div class="prod-tile${o.flag?' flag':''}">${top}${body}<div class="prod-chips">${chips}</div></div></div>`;
+}
 const ONB_EXPECT = [
   { t:'Comunicación diaria', d:'Todos los días tiene que haber contacto. Un mensaje, un avance, una actualización de en qué estás. No importa si es poco — lo que importa es que el equipo sepa que el proyecto está avanzando.' },
   { t:'Mostrar progreso diario', d:'No esperamos perfección desde el primer envío. Sí esperamos que mandes versiones intermedias para poder corregir el rumbo temprano. Es mucho más fácil ajustar a tiempo que rehacer todo al final.' },
@@ -1286,7 +1320,7 @@ function renderOnboarding(){
   <div class="onb-grid">${ONB_TOOLS.map(onbCard).join('')}</div>
 
   <div class="section-title"><h2>Nuestro producto</h2><span class="mono">03 · categorías</span></div>
-  <div class="onb-grid">${ONB_PROD.map(onbCard).join('')}</div>
+  <div class="prod-grid">${ONB_PROD.map(prodTile).join('')}</div>
 
   <div class="section-title"><h2>Qué esperamos de vos</h2><span class="mono">04</span></div>
   <p class="onb-lead">Lo más importante es que seas <b>responsivo y proactivo</b>. No hace falta que estés conectado 24/7, pero sí que tengas el menor tiempo de respuesta posible para arrancar rápido.</p>
