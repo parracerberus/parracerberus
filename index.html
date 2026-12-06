@@ -1291,15 +1291,15 @@ function renderOnboarding(){
     <p class="onb-rule-note"><b>Asíncrono ≠ silencio.</b> Trabajar a tu tiempo no significa desaparecer. Todos los días esperamos un avance, un update, una señal de vida. Un día entero sin comunicación no es aceptable, sea cual sea tu horario.</p>
   </div>
 
-  <div class="section-title"><h2>Fuentes de inspo</h2><span class="mono">06</span></div>
-  <p class="onb-lead">Una refe vale más que mil palabras. Antes de arrancar un proyecto, buscá algo que muestre hacia dónde va.</p>
-  <div class="onb-grid">${ONB_INSPO.map(o => `<a class="onb-card onb-card-link" href="${o.url}" target="_blank" rel="noopener"><span class="onb-tag">${esc(o.tag)}</span><h4>${esc(o.n)}</h4><p>${esc(o.d)}</p><span class="onb-go">Abrir →</span></a>`).join('')}</div>
-
-  <div class="section-title"><h2>Trainings</h2><span class="mono">07</span></div>
+  <div class="section-title"><h2>Trainings</h2><span class="mono">06</span></div>
   <div class="onb-trainings">
     <div><span class="onb-tag">Notion · Hub de recursos del equipo</span><h3>For Creatives — Cerberus</h3><p>Trainings grabados por miembros del equipo, cada uno con su especialización: desde fundamentos de edición hasta cinematics, copy y AI. No es material genérico — es lo que realmente usamos y esperamos que domines.</p></div>
     <a class="btn" href="https://app.notion.com/p/cerberusinc/For-Creatives-30488eb6622480d2a33eecd6ff5b8a55?source=copy_link" target="_blank" rel="noopener">Entrar al hub →</a>
-  </div>`;
+  </div>
+
+  <div class="section-title"><h2>Fuentes de inspo</h2><span class="mono">07</span></div>
+  <p class="onb-lead">Una refe vale más que mil palabras. Antes de arrancar un proyecto, buscá algo que muestre hacia dónde va.</p>
+  <div class="onb-grid">${ONB_INSPO.map(o => `<a class="onb-card onb-card-link" href="${o.url}" target="_blank" rel="noopener"><span class="onb-tag">${esc(o.tag)}</span><h4>${esc(o.n)}</h4><p>${esc(o.d)}</p><span class="onb-go">Abrir →</span></a>`).join('')}</div>`;
 }
 
 /* ---------- ADMIN ---------- */
