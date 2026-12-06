@@ -411,6 +411,7 @@ textarea.inp{height:auto;min-height:90px;padding:10px 12px;resize:vertical}
 .onb-card-link{display:block;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
 .onb-card-link:hover{border-color:var(--ink);transform:translateY(-2px)}
 .onb-card-link h4{margin:9px 0 6px}
+.inspo-top{display:flex;align-items:center;gap:9px}
 .onb-go{display:inline-block;margin-top:11px;font-size:12.5px;font-weight:600;color:var(--ink)}
 @property --onb-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
 .onb-trainings{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--ink);border-radius:18px;padding:28px 30px;position:relative;isolation:isolate}
@@ -1296,13 +1297,21 @@ const ONB_EXPECT = [
   { t:'Respetá los deadlines', d:'Los deadlines los define el CD responsable del proyecto. Si ves que no llegás, avisá con anticipación — siempre hay forma de reorganizarnos si lo sabemos con tiempo.' },
   { t:'Autonomía y proactividad', d:'Asumimos que sos un profesional con capacidad de resolver problemas. Podés apoyarte en el equipo, pero contamos con que vas a avanzar sin micromanagement. Si no entendés algo, decilo apenas lo notés. Si no sabés hacer algo, comunicalo de antemano.' },
 ];
+const INSPO_ICON = {
+  portfolio:`<svg class="onb-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#D8453B"/><path d="M12 6l1.55 3.85 4.15.3-3.15 2.7 1 4.05L12 14.8l-3.55 2.1 1-4.05-3.15-2.7 4.15-.3z" fill="#fff"/></svg>`,
+  foreplay:`<svg class="onb-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#FF5A36"/><path d="M10 8.3v7.4l6-3.7-6-3.7Z" fill="#fff"/></svg>`,
+  frameset:`<svg class="onb-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#111"/><path d="M8 6.5H6.5V8M16 6.5H17.5V8M8 17.5H6.5V16M16 17.5H17.5V16" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><rect x="9" y="9" width="6" height="6" rx="1" fill="#fff"/></svg>`,
+  pinterest:`<svg class="onb-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#E60023"/><path d="M12.3 5.6c-3.5 0-5.5 2.3-5.5 4.8 0 1.2.6 2.5 1.6 3 .2.1.3 0 .3-.1l.1-.6c0-.1 0-.2-.1-.3-.4-.5-.5-1-.5-1.6 0-2 1.5-3.7 3.8-3.7 2 0 3.2 1.2 3.2 2.9 0 2.2-1 4-2.3 4-.8 0-1.3-.6-1.2-1.4.2-1 .7-2 .7-2.6 0-.6-.3-1.1-1-1.1-.8 0-1.4.8-1.4 1.9 0 .7.2 1.2.2 1.2l-1 4.1c-.2 1.2-.1 2.7 0 2.9 0 .1.1.1.2 0 .1-.1 1.1-1.4 1.5-2.7l.5-2.2c.3.6 1.1 1 2 1 2.7 0 4.5-2.4 4.5-5.7 0-2.4-2-4.7-5.4-4.7z" fill="#fff"/></svg>`,
+  cosmos:`<svg class="onb-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#111"/><ellipse cx="12" cy="12" rx="8" ry="3.3" fill="none" stroke="#fff" stroke-width="1.3" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.2" fill="#fff"/></svg>`,
+  eyecanddy:`<svg class="onb-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#6C4DF6"/><path d="M5 12s2.8-4.2 7-4.2 7 4.2 7 4.2-2.8 4.2-7 4.2S5 12 5 12Z" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="12" cy="12" r="1.9" fill="#fff"/></svg>`,
+};
 const ONB_INSPO = [
-  { tag:'⭐ Nuestro portfolio', n:'Portfolio Cerberus', d:'El estándar de calidad al que apuntamos. Antes de entregar algo, medilo contra esto.', url:'https://f.io/TvIM39JA' },
-  { tag:'⭐ Curada por el equipo', n:'Cerberus Ads Library', d:'Nuestra librería propia de referencias curada por el equipo, vía Foreplay. Los mejores ejemplos de ads de alta performance.', url:'https://app.foreplay.co/share/boards/9ZUKepXVwXTr8N3iRZZt' },
-  { tag:'Cinematográfica', n:'Frameset', d:'Los mejores shots están acá. Primera parada siempre.', url:'https://frameset.app/' },
-  { tag:'La clásica', n:'Pinterest', d:'La vieja confiable. Rápida y amplia para referencias de cualquier estilo.', url:'https://ar.pinterest.com/' },
-  { tag:'Recurso extra', n:'Cosmos', d:'Ideal para cuando ya agotaste otras fuentes.', url:'https://www.cosmos.so/' },
-  { tag:'Técnica visual', n:'Eyecanddy', d:'Para encontrar el tratamiento exacto de un shot o transición.', url:'https://eyecannndy.com/' },
+  { icon:INSPO_ICON.portfolio, tag:'⭐ Nuestro portfolio', n:'Portfolio Cerberus', d:'El estándar de calidad al que apuntamos. Antes de entregar algo, medilo contra esto.', url:'https://f.io/TvIM39JA' },
+  { icon:INSPO_ICON.foreplay, tag:'⭐ Curada por el equipo', n:'Cerberus Ads Library', d:'Nuestra librería propia de referencias curada por el equipo, vía Foreplay. Los mejores ejemplos de ads de alta performance.', url:'https://app.foreplay.co/share/boards/9ZUKepXVwXTr8N3iRZZt' },
+  { icon:INSPO_ICON.frameset, tag:'Cinematográfica', n:'Frameset', d:'Los mejores shots están acá. Primera parada siempre.', url:'https://frameset.app/' },
+  { icon:INSPO_ICON.pinterest, tag:'La clásica', n:'Pinterest', d:'La vieja confiable. Rápida y amplia para referencias de cualquier estilo.', url:'https://ar.pinterest.com/' },
+  { icon:INSPO_ICON.cosmos, tag:'Recurso extra', n:'Cosmos', d:'Ideal para cuando ya agotaste otras fuentes.', url:'https://www.cosmos.so/' },
+  { icon:INSPO_ICON.eyecanddy, tag:'Técnica visual', n:'Eyecanddy', d:'Para encontrar el tratamiento exacto de un shot o transición.', url:'https://eyecannndy.com/' },
 ];
 function onbCard(o){
   const links = (o.links||[]).map(([t,u]) => `<a class="onb-link" href="${u}" target="_blank" rel="noopener">${esc(t)} →</a>`).join('');
@@ -1358,7 +1367,7 @@ function renderOnboarding(){
 
   <div class="section-title onb-anchor" id="onb-inspo"><h2>Fuentes de inspo</h2><span class="mono">07</span></div>
   <p class="onb-lead">Una refe vale más que mil palabras. Antes de arrancar un proyecto, buscá algo que muestre hacia dónde va.</p>
-  <div class="onb-grid">${ONB_INSPO.map(o => `<a class="onb-card onb-card-link" href="${o.url}" target="_blank" rel="noopener"><span class="onb-tag">${esc(o.tag)}</span><h4>${esc(o.n)}</h4><p>${esc(o.d)}</p><span class="onb-go">Abrir →</span></a>`).join('')}</div>`;
+  <div class="onb-grid">${ONB_INSPO.map(o => `<a class="onb-card onb-card-link" href="${o.url}" target="_blank" rel="noopener"><div class="inspo-top">${o.icon||''}<span class="onb-tag">${esc(o.tag)}</span></div><h4>${esc(o.n)}</h4><p>${esc(o.d)}</p><span class="onb-go">Abrir →</span></a>`).join('')}</div>`;
 }
 
 /* ---------- ADMIN ---------- */
