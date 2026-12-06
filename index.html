@@ -374,6 +374,18 @@ textarea.inp{height:auto;min-height:90px;padding:10px 12px;resize:vertical}
 .pf-del{width:36px;height:36px;border:none;background:var(--hover);border-radius:9px;cursor:pointer;color:var(--muted);font-size:13px}
 .pf-del:hover{background:#D8453B;color:#fff}
 .pf-empty{color:var(--muted);font-size:13px;margin:0;padding:4px 0}
+.pf-vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:18px}
+.pf-vid{display:flex;flex-direction:column}
+.pf-vid-frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#111;border:1px solid var(--line)}
+.pf-vid-frame iframe,.pf-vid-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
+.pf-vid-link{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-decoration:none;font-size:13px;font-weight:600;background:radial-gradient(120% 120% at 50% 0%,#2a2a2a,#111)}
+.pf-vid-ic{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:16px}
+.pf-vid-del{position:absolute;top:8px;right:8px;z-index:2;width:28px;height:28px;border:none;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;font-size:12px}
+.pf-vid-del:hover{background:#D8453B}
+.pf-vid-meta{display:flex;align-items:center;gap:8px;margin-top:9px}
+.pf-vid-title{font-size:14px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-add{display:grid;grid-template-columns:1.2fr 1.8fr .8fr auto;gap:9px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+@media(max-width:760px){.pf-add{grid-template-columns:1fr}}
 @media(max-width:760px){.pf-row,.pf-row-vac,.pf-grid2{grid-template-columns:1fr}}
 /* ONBOARDING */
 .onb-subnav{position:sticky;top:61px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;margin:-4px 0 14px;background:var(--bg);border-bottom:1px solid var(--line2)}
@@ -1431,73 +1443,108 @@ function renderOnboarding(){
 function profileKey(){ return 'cerberus-profile-' + (currentUser() || 'anon'); }
 function loadProfile(){ try{ return JSON.parse(localStorage.getItem(profileKey())) || {}; }catch(e){ return {}; } }
 function saveProfile(p){ try{ localStorage.setItem(profileKey(), JSON.stringify(p)); }catch(e){} }
+function videoEmbed(url){
+  if(!url) return { type:'link', src:'' };
+  let m;
+  if((m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([\w-]{11})/))) return { type:'iframe', src:`https://www.youtube-nocookie.com/embed/${m[1]}` };
+  if((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return { type:'iframe', src:`https://player.vimeo.com/video/${m[1]}` };
+  if((m = url.match(/loom\.com\/(?:share|embed)\/([\w]+)/))) return { type:'iframe', src:`https://www.loom.com/embed/${m[1]}` };
+  if(/\.(mp4|webm|mov)(\?|$)/i.test(url)) return { type:'video', src:url };
+  return { type:'link', src:url };
+}
+function pfVidCard(it, i, editable){
+  const e = videoEmbed(it.url);
+  let frame;
+  if(e.type === 'iframe') frame = `<iframe src="${esc(e.src)}" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+  else if(e.type === 'video') frame = `<video src="${esc(e.src)}" controls preload="metadata"></video>`;
+  else frame = `<a class="pf-vid-link" href="${esc(it.url||'#')}" target="_blank" rel="noopener"><span class="pf-vid-ic">▶</span><span>Abrir en ${esc(linkHost(it.url))}</span></a>`;
+  return `<div class="pf-vid">
+    <div class="pf-vid-frame">${frame}${editable?`<button type="button" class="pf-vid-del" data-pf-del="portfolio" data-i="${i}">✕</button>`:''}</div>
+    <div class="pf-vid-meta"><span class="pf-vid-title">${esc(it.title||'Sin título')}</span>${it.tag?`<span class="onb-tag">${esc(it.tag)}</span>`:''}</div>
+  </div>`;
+}
+function linkHost(u){ try{ return new URL(u).hostname.replace('www.',''); }catch(e){ return 'el link'; } }
 function renderProfileEditor(){
   const u = currentUser(); const m = byId(u);
-  const name = (USERS[u] && USERS[u].name) || (m && m.first) || 'Editor';
-  const pic = m ? `<img src="${avatar(m)}" alt="">` : `<span class="onb-ini">${esc(name.slice(0,2).toUpperCase())}</span>`;
+  const name = (m && m.first) || (USERS[u] && USERS[u].name) || 'Editor';
   const p = loadProfile();
   const portfolio = p.portfolio || [];
   const vacs = p.vacations || [];
-  const disc = ['2D','3D','Edición','Diseño gráfico','AI video','Cinematics','Multimedia','Audio','Ilustración'];
-  const myDisc = p.skills || [];
-  const discChips = disc.map(d => `<button type="button" class="pf-skill${myDisc.includes(d)?' on':''}" data-pf-skill="${esc(d)}">${esc(d)}</button>`).join('');
-  const pfRows = portfolio.length ? portfolio.map((it,i) => `
-    <div class="pf-row" data-i="${i}">
-      <input class="pf-in" data-pf-arr="portfolio" data-i="${i}" data-f="title" placeholder="Título de la pieza" value="${esc(it.title||'')}">
-      <input class="pf-in" data-pf-arr="portfolio" data-i="${i}" data-f="url" placeholder="Link (Frame.io, YouTube, Vimeo, Drive…)" value="${esc(it.url||'')}">
-      <input class="pf-in pf-in-sm" data-pf-arr="portfolio" data-i="${i}" data-f="tag" placeholder="Disciplina" value="${esc(it.tag||'')}">
-      ${it.url?`<a class="pf-open" href="${esc(it.url)}" target="_blank" rel="noopener">↗</a>`:'<span class="pf-open pf-open-off">↗</span>'}
-      <button type="button" class="pf-del" data-pf-del="portfolio" data-i="${i}">✕</button>
-    </div>`).join('') : `<p class="pf-empty">Todavía no agregaste piezas. Sumá tus mejores trabajos de Cerberus.</p>`;
-  const vacRows = vacs.length ? vacs.map((v,i) => `
-    <div class="pf-row pf-row-vac" data-i="${i}">
-      <label class="pf-mini">Desde<input type="date" class="pf-in" data-pf-arr="vacations" data-i="${i}" data-f="from" value="${esc(v.from||'')}"></label>
-      <label class="pf-mini">Hasta<input type="date" class="pf-in" data-pf-arr="vacations" data-i="${i}" data-f="to" value="${esc(v.to||'')}"></label>
-      <input class="pf-in" data-pf-arr="vacations" data-i="${i}" data-f="note" placeholder="Nota (opcional)" value="${esc(v.note||'')}">
-      <button type="button" class="pf-del" data-pf-del="vacations" data-i="${i}">✕</button>
-    </div>`).join('') : `<p class="pf-empty">Sin vacaciones cargadas. Agregá los días que te vas para que el equipo lo tenga en cuenta.</p>`;
+  const bio = p.bio || (m && m.bio) || '';
+  const pic = m ? avatar(m) : null;
+  const area = m ? (m.multimedia ? 'Multimedia' : (m.areas||[]).map(areaName).join(' · ')) : 'Editor';
+  let facts = '';
+  if(m){
+    const st = statusOf(m);
+    const workDays = m.schedule.map((s,i)=> s?DOW[i]:null).filter(Boolean);
+    const offDays = m.schedule.map((s,i)=> !s?DOW[i]:null).filter(Boolean);
+    const nextVac = vacs.filter(v=>v.to && v.to>=nowParts().ymd).sort((a,b)=>a.from.localeCompare(b.from))[0];
+    facts = `
+      <div class="fact"><span class="mono">Estado</span><span>${pill(st,true)}<br><span style="color:var(--muted);font-size:12.5px">${esc(st.note)}</span></span></div>
+      <div class="fact"><span class="mono">Zona horaria</span><span>${esc(tzName(m.tz))} · ${gmt(m.tz||TZ)}</span></div>
+      <div class="fact"><span class="mono">Días laborales</span><span>${workDays.join(', ')||'—'}</span></div>
+      <div class="fact"><span class="mono">Días OFF</span><span>${offDays.join(', ')||'—'}</span></div>
+      ${nextVac?`<div class="fact"><span class="mono">Próximas vacaciones</span><span>${fmtShort(nextVac.from)} → ${fmtShort(nextVac.to)}</span></div>`:''}`;
+  }
   return `
-  <div class="page-head"><div><h1>Mi perfil<span>.</span></h1><p>Armá tu portfolio de Cerberus, cargá tus vacaciones y completá tus datos. Se guarda automáticamente.</p></div></div>
   <div id="pf-wrap">
-    <div class="pf-head">
-      <div class="pf-ph">${pic}</div>
-      <div><div class="pf-name">${esc(name)}</div><div class="pf-role">Editor · Cerberus</div></div>
-    </div>
-
-    <div class="pf-card">
-      <h3>Sobre vos</h3>
-      <textarea class="pf-in pf-area" data-pf="bio" placeholder="Una línea sobre vos: qué te gusta hacer, en qué sos más fuerte…">${esc(p.bio||'')}</textarea>
-      <div class="pf-grid2">
-        <label class="pf-mini">Disponibilidad / horario<input class="pf-in" data-pf="horario" placeholder="Ej: 10–19h ARG, async" value="${esc(p.horario||'')}"></label>
-        <label class="pf-mini">Herramientas<input class="pf-in" data-pf="tools" placeholder="Ej: Premiere, After Effects, Blender" value="${esc(p.tools||'')}"></label>
+  <div class="profile">
+    <aside class="profile-side">
+      <div class="profile-photo">${pic?`<img src="${pic}" alt="${esc(name)}">`:`<div style="width:100%;aspect-ratio:1;display:grid;place-items:center;background:#ECECE7"><span class="onb-ini">${esc(name.slice(0,2).toUpperCase())}</span></div>`}</div>
+      <div class="facts">${facts}</div>
+    </aside>
+    <section>
+      <span class="mono" style="color:var(--muted)">${esc(area||'Editor')}</span>
+      <h1 style="margin-top:12px">${esc(name)}</h1>
+      ${bio?`<p class="lead">${esc(bio)}</p>`:''}
+      ${m?`<div class="section-title"><h2>Esta semana</h2><span class="mono">${m.placeholderSchedule?'Horario provisorio':'Horario · '+m.schedule.filter(Boolean).length+' días'}</span></div>${renderWeekCards(m)}`:''}
+      <div class="section-title"><h2>Portfolio</h2><span class="mono">${portfolio.length} ${portfolio.length===1?'pieza':'piezas'}</span></div>
+      ${portfolio.length?`<div class="pf-vid-grid">${portfolio.map((it,i)=>pfVidCard(it,i,true)).join('')}</div>`:`<div class="empty"><b>Todavía sin piezas</b>Pegá el link de un video abajo para sumarlo a tu portfolio.</div>`}
+      <div class="pf-add">
+        <input class="pf-in" id="pf-new-title" placeholder="Título de la pieza">
+        <input class="pf-in" id="pf-new-url" placeholder="Link del video (YouTube, Vimeo, Loom, Frame.io, mp4…)">
+        <input class="pf-in pf-in-sm" id="pf-new-tag" placeholder="Disciplina">
+        <button type="button" class="btn-sm" id="pf-new-add">+ Agregar</button>
       </div>
-      <div class="pf-mini" style="margin-top:12px">Disciplinas</div>
-      <div class="pf-skills">${discChips}</div>
-    </div>
+    </section>
+  </div>
 
-    <div class="pf-card">
-      <div class="pf-card-h"><h3>Mi portfolio</h3><button type="button" class="btn-sm" data-pf-add="portfolio">+ Agregar pieza</button></div>
-      <div class="pf-list">${pfRows}</div>
+  <div class="pf-card" style="margin-top:18px">
+    <h3>Sobre vos</h3>
+    <textarea class="pf-in pf-area" data-pf="bio" placeholder="Una línea sobre vos: qué te gusta hacer, en qué sos más fuerte…">${esc(p.bio||'')}</textarea>
+    <div class="pf-grid2">
+      <label class="pf-mini">Disponibilidad / horario<input class="pf-in" data-pf="horario" placeholder="Ej: 10–19h ARG, async" value="${esc(p.horario||'')}"></label>
+      <label class="pf-mini">Herramientas<input class="pf-in" data-pf="tools" placeholder="Ej: Premiere, After Effects, Blender" value="${esc(p.tools||'')}"></label>
     </div>
+    <div class="pf-mini" style="margin-top:12px">Disciplinas</div>
+    <div class="pf-skills">${['2D','3D','Edición','Diseño gráfico','AI video','Cinematics','Multimedia','Audio','Ilustración'].map(d=>`<button type="button" class="pf-skill${(p.skills||[]).includes(d)?' on':''}" data-pf-skill="${esc(d)}">${esc(d)}</button>`).join('')}</div>
+  </div>
 
-    <div class="pf-card">
-      <div class="pf-card-h"><h3>Mis vacaciones</h3><button type="button" class="btn-sm" data-pf-add="vacations">+ Agregar</button></div>
-      <div class="pf-list">${vacRows}</div>
-    </div>
+  <div class="pf-card" style="margin-top:14px">
+    <div class="pf-card-h"><h3>Mis vacaciones</h3><button type="button" class="btn-sm" data-pf-add="vacations">+ Agregar</button></div>
+    <div class="pf-list">${vacs.length?vacs.map((v,i)=>`<div class="pf-row pf-row-vac" data-i="${i}"><label class="pf-mini">Desde<input type="date" class="pf-in" data-pf-arr="vacations" data-i="${i}" data-f="from" value="${esc(v.from||'')}"></label><label class="pf-mini">Hasta<input type="date" class="pf-in" data-pf-arr="vacations" data-i="${i}" data-f="to" value="${esc(v.to||'')}"></label><input class="pf-in" data-pf-arr="vacations" data-i="${i}" data-f="note" placeholder="Nota (opcional)" value="${esc(v.note||'')}"><button type="button" class="pf-del" data-pf-del="vacations" data-i="${i}">✕</button></div>`).join(''):`<p class="pf-empty">Sin vacaciones cargadas.</p>`}</div>
+  </div>
   </div>`;
 }
 function bindProfile(){
   const wrap = document.getElementById('pf-wrap'); if(!wrap) return;
   wrap.addEventListener('input', e => {
-    const t = e.target; const p = loadProfile();
+    const t = e.target; if(!t.dataset) return; const p = loadProfile();
     if(t.dataset.pf){ p[t.dataset.pf] = t.value; saveProfile(p); }
-    else if(t.dataset.pfArr){ const a = p[t.dataset.pfArr] || []; const i = +t.dataset.i; a[i] = a[i] || {}; a[i][t.dataset.f] = t.value; p[t.dataset.pfArr] = a; saveProfile(p); }
+    else if(t.dataset.pfArr){ const a = p[t.dataset.pfArr]||[]; const i=+t.dataset.i; a[i]=a[i]||{}; a[i][t.dataset.f]=t.value; p[t.dataset.pfArr]=a; saveProfile(p); }
   });
   wrap.addEventListener('click', e => {
-    const add = e.target.closest('[data-pf-add]'); const del = e.target.closest('[data-pf-del]'); const sk = e.target.closest('[data-pf-skill]');
-    if(add){ const p = loadProfile(); const k = add.dataset.pfAdd; p[k] = p[k] || []; p[k].push({}); saveProfile(p); route(); }
-    else if(del){ const p = loadProfile(); const k = del.dataset.pfDel; (p[k]||[]).splice(+del.dataset.i,1); saveProfile(p); route(); }
-    else if(sk){ const p = loadProfile(); const d = sk.dataset.pfSkill; const s = new Set(p.skills||[]); s.has(d)?s.delete(d):s.add(d); p.skills=[...s]; saveProfile(p); sk.classList.toggle('on'); }
+    const add = e.target.closest('[data-pf-add]'); const del = e.target.closest('[data-pf-del]'); const sk = e.target.closest('[data-pf-skill]'); const newAdd = e.target.closest('#pf-new-add');
+    if(newAdd){
+      const title = (document.getElementById('pf-new-title').value||'').trim();
+      const url = (document.getElementById('pf-new-url').value||'').trim();
+      const tag = (document.getElementById('pf-new-tag').value||'').trim();
+      if(!url && !title){ toast('Pegá al menos el link'); return; }
+      const p = loadProfile(); p.portfolio = p.portfolio||[]; p.portfolio.push({title,url,tag}); saveProfile(p); route();
+    }
+    else if(add){ const p=loadProfile(); const k=add.dataset.pfAdd; p[k]=p[k]||[]; p[k].push({}); saveProfile(p); route(); }
+    else if(del){ const p=loadProfile(); const k=del.dataset.pfDel; (p[k]||[]).splice(+del.dataset.i,1); saveProfile(p); route(); }
+    else if(sk){ const p=loadProfile(); const d=sk.dataset.pfSkill; const s=new Set(p.skills||[]); s.has(d)?s.delete(d):s.add(d); p.skills=[...s]; saveProfile(p); sk.classList.toggle('on'); }
   });
 }
 
