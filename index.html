@@ -343,6 +343,11 @@ textarea.inp{height:auto;min-height:90px;padding:10px 12px;resize:vertical}
 .caps-legend .foot i{font-style:normal;display:inline-flex;align-items:center;gap:6px}
 .caps-legend .foot .sw{width:22px;height:0;border-top:1px dashed #c7c7bf;display:inline-block}
 /* ONBOARDING */
+.onb-subnav{position:sticky;top:61px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;margin:-4px 0 14px;background:var(--bg);border-bottom:1px solid var(--line2)}
+.onb-jump{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;cursor:pointer;color:var(--ink2);transition:border-color .15s,color .15s,background .15s}
+.onb-jump:hover{border-color:var(--ink);color:var(--ink)}
+.onb-jump.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.onb-anchor{scroll-margin-top:128px}
 .onb-hero{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center;background:var(--ink);border-radius:20px;padding:36px;margin-bottom:12px}
 .onb-hero-txt .mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9a9a92}
 .onb-hero-txt h2{font-size:40px;font-weight:700;letter-spacing:-.02em;color:#fff;margin:10px 0 14px;line-height:1}
@@ -1306,38 +1311,47 @@ function renderOnboarding(){
   }).join('');
   return `
   <div class="page-head"><div><h1>Onboarding<span>.</span></h1><p>Todo lo que necesitás para arrancar en Cerberus: el equipo, las herramientas, nuestro producto y qué esperamos de vos.</p></div></div>
+  <div class="onb-subnav">
+    <button class="onb-jump" data-onb="onb-equipo">El equipo</button>
+    <button class="onb-jump" data-onb="onb-herramientas">Herramientas</button>
+    <button class="onb-jump" data-onb="onb-producto">Nuestro producto</button>
+    <button class="onb-jump" data-onb="onb-expectativas">Qué esperamos</button>
+    <button class="onb-jump" data-onb="onb-regla">Única regla</button>
+    <button class="onb-jump" data-onb="onb-trainings">Trainings</button>
+    <button class="onb-jump" data-onb="onb-inspo">Fuentes de inspo</button>
+  </div>
 
   <div class="onb-hero">
     <div class="onb-hero-txt"><span class="mono">Creatives Onboarding</span><h2>Welcome to Cerberus.</h2><p>Antes de empezar a trabajar juntos, queremos mostrarte cómo llegar a ser parte de nuestro equipo con los mejores proyectos, compensación y habilidades audiovisuales.</p></div>
     <div class="onb-video"><iframe src="https://www.youtube-nocookie.com/embed/oWlgGkfH07c" title="Guía para crecer en Cerberus" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
   </div>
 
-  <div class="section-title"><h2>El equipo</h2><span class="mono">01</span></div>
+  <div class="section-title onb-anchor" id="onb-equipo"><h2>El equipo</h2><span class="mono">01</span></div>
   <div class="onb-team">${team}</div>
 
-  <div class="section-title"><h2>Empezar a trabajar juntos</h2><span class="mono">02 · herramientas</span></div>
+  <div class="section-title onb-anchor" id="onb-herramientas"><h2>Empezar a trabajar juntos</h2><span class="mono">02 · herramientas</span></div>
   <div class="onb-grid">${ONB_TOOLS.map(onbCard).join('')}</div>
 
-  <div class="section-title"><h2>Nuestro producto</h2><span class="mono">03 · categorías</span></div>
+  <div class="section-title onb-anchor" id="onb-producto"><h2>Nuestro producto</h2><span class="mono">03 · categorías</span></div>
   <div class="prod-grid">${ONB_PROD.map(prodTile).join('')}</div>
 
-  <div class="section-title"><h2>Qué esperamos de vos</h2><span class="mono">04</span></div>
+  <div class="section-title onb-anchor" id="onb-expectativas"><h2>Qué esperamos de vos</h2><span class="mono">04</span></div>
   <p class="onb-lead">Lo más importante es que seas <b>responsivo y proactivo</b>. No hace falta que estés conectado 24/7, pero sí que tengas el menor tiempo de respuesta posible para arrancar rápido.</p>
   <div class="onb-grid">${ONB_EXPECT.map((e,i) => `<div class="onb-card"><div class="onb-num">${i+1}</div><h4>${esc(e.t)}</h4><p>${esc(e.d)}</p></div>`).join('')}</div>
 
-  <div class="section-title"><h2>Nuestra única regla</h2><span class="mono">05</span></div>
+  <div class="section-title onb-anchor" id="onb-regla"><h2>Nuestra única regla</h2><span class="mono">05</span></div>
   <div class="onb-rule">
     <p><b>Resultados por sobre horarios.</b> Lo que importa es llegar a los objetivos por cliente y que estén contentos con el contenido. Una vez cubierto eso, tenés 100% libertad de trabajar a tu propio tiempo y horario. No hay horario fijo ni control de presencia — hay resultados.</p>
     <p class="onb-rule-note"><b>Asíncrono ≠ silencio.</b> Trabajar a tu tiempo no significa desaparecer. Todos los días esperamos un avance, un update, una señal de vida. Un día entero sin comunicación no es aceptable, sea cual sea tu horario.</p>
   </div>
 
-  <div class="section-title"><h2>Trainings</h2><span class="mono">06</span></div>
+  <div class="section-title onb-anchor" id="onb-trainings"><h2>Trainings</h2><span class="mono">06</span></div>
   <div class="onb-trainings">
     <div><span class="onb-tag">Notion · Hub de recursos del equipo</span><h3>For Creatives — Cerberus</h3><p>Trainings grabados por miembros del equipo, cada uno con su especialización: desde fundamentos de edición hasta cinematics, copy y AI. No es material genérico — es lo que realmente usamos y esperamos que domines.</p></div>
     <a class="btn" href="https://app.notion.com/p/cerberusinc/For-Creatives-30488eb6622480d2a33eecd6ff5b8a55?source=copy_link" target="_blank" rel="noopener">Entrar al hub →</a>
   </div>
 
-  <div class="section-title"><h2>Fuentes de inspo</h2><span class="mono">07</span></div>
+  <div class="section-title onb-anchor" id="onb-inspo"><h2>Fuentes de inspo</h2><span class="mono">07</span></div>
   <p class="onb-lead">Una refe vale más que mil palabras. Antes de arrancar un proyecto, buscá algo que muestre hacia dónde va.</p>
   <div class="onb-grid">${ONB_INSPO.map(o => `<a class="onb-card onb-card-link" href="${o.url}" target="_blank" rel="noopener"><span class="onb-tag">${esc(o.tag)}</span><h4>${esc(o.n)}</h4><p>${esc(o.d)}</p><span class="onb-go">Abrir →</span></a>`).join('')}</div>`;
 }
@@ -1701,6 +1715,12 @@ function initLogin(){
     startApp();
   });
 }
+document.addEventListener('click', e => {
+  const j = e.target.closest('.onb-jump'); if(!j) return;
+  const el = document.getElementById(j.dataset.onb); if(!el) return;
+  el.scrollIntoView({ behavior:'smooth', block:'start' });
+  document.querySelectorAll('.onb-jump').forEach(x => x.classList.toggle('active', x === j));
+});
 initLogin();
 </script>
 </body>
