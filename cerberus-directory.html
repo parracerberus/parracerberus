@@ -693,7 +693,7 @@ function statusOf(m, at = nowParts()){
 }
 function vacationNote(m, ymd){ const v = m.vacations.find(v => ymd >= v.from && ymd <= v.to); return v ? `Vuelve el ${fmtShort(addDays(v.to,1))}` : ''; }
 const pill = (st, plain) => `<span class="status s-${st.key}${plain?' plain':''}" title="${esc(st.note)}"><span class="dot"></span>${STATUS[st.key].label}</span>`;
-const FIN_USERS = ['martin','tom'];
+const FIN_USERS = ['parra','martin','tom'];
 const canSeeFinance = () => FIN_USERS.includes(currentUser());
 const CONTRACT_USERS = ['parra','martin','tom'];
 const canSeeContracts = () => CONTRACT_USERS.includes(currentUser());
