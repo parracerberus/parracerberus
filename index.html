@@ -402,6 +402,16 @@ textarea.inp{height:auto;min-height:90px;padding:10px 12px;resize:vertical}
 .pf-add{display:grid;grid-template-columns:1.2fr 1.8fr .8fr auto;gap:9px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
 @media(max-width:760px){.pf-add{grid-template-columns:1fr}}
 @media(max-width:760px){.pf-row,.pf-row-vac,.pf-grid2{grid-template-columns:1fr}}
+/* ONBOARDING CHECKLIST */
+.occ-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.occ-bar{height:8px;border-radius:999px;background:var(--hover);overflow:hidden;margin-bottom:18px}
+.occ-fill{height:100%;background:#D8453B;border-radius:999px;transition:width .3s ease}
+.occ-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.onb-check-item{display:flex;align-items:center;gap:11px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:13.5px;font-weight:500;color:var(--ink2);transition:all .15s;font-family:'Inter Tight',sans-serif}
+.onb-check-item:hover{border-color:var(--ink)}
+.onb-check-item .occ-box{width:22px;height:22px;flex:none;border:1.5px solid var(--line);border-radius:7px;display:grid;place-items:center;font-size:12px;color:#fff;transition:all .15s}
+.onb-check-item.done{color:var(--ink);border-color:#D8453B22;background:#D8453B0a}
+.onb-check-item.done .occ-box{background:#D8453B;border-color:#D8453B}
 /* ONBOARDING */
 .onb-subnav{position:sticky;top:61px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;margin:-4px 0 14px;background:var(--bg);border-bottom:1px solid var(--line2)}
 .onb-jump{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;cursor:pointer;color:var(--ink2);transition:border-color .15s,color .15s,background .15s}
@@ -1409,6 +1419,35 @@ function onbCard(o){
   const links = (o.links||[]).map(([t,u]) => `<a class="onb-link" href="${u}" target="_blank" rel="noopener">${esc(t)} →</a>`).join('');
   return `<div class="onb-card"><div class="onb-card-h"><div class="onb-hl">${o.icon||''}<h4>${esc(o.n)}${o.star?' <span class="onb-star">★</span>':''}</h4></div>${o.tag?`<span class="onb-tag">${esc(o.tag)}</span>`:''}</div><p>${esc(o.d)}</p>${links?`<div class="onb-links">${links}</div>`:''}</div>`;
 }
+const ONB_CHECK = [
+  { id:'video', label:'Miré el video de bienvenida' },
+  { id:'slack', label:'Entré a Slack y me presenté' },
+  { id:'accesos', label:'Configuré LastPass y tengo mis accesos' },
+  { id:'frame', label:'Entré a Frame.io y entendí el orden' },
+  { id:'perfil', label:'Completé mi perfil (bio + disciplinas)' },
+  { id:'portfolio', label:'Subí al menos una pieza a mi portfolio' },
+  { id:'vacaciones', label:'Cargué mis vacaciones en el calendario' },
+  { id:'regla', label:'Entendí nuestra única regla' },
+  { id:'trainings', label:'Vi los trainings del hub' },
+];
+function onbChecklistBlock(){
+  const done = (loadProfile().onbChecklist) || {};
+  const n = ONB_CHECK.filter(c => done[c.id]).length;
+  const pct = Math.round(n / ONB_CHECK.length * 100);
+  const items = ONB_CHECK.map(c => `<button type="button" class="onb-check-item${done[c.id]?' done':''}" data-onb-check="${c.id}"><span class="occ-box">${done[c.id]?'✓':''}</span><span>${esc(c.label)}</span></button>`).join('');
+  return `
+  <div class="section-title onb-anchor" id="onb-checklist"><h2>Tu checklist</h2><span class="mono" id="occ-count">${n}/${ONB_CHECK.length} completo</span></div>
+  <div class="occ-card">
+    <div class="occ-bar"><div class="occ-fill" id="occ-fill" style="width:${pct}%"></div></div>
+    <div class="occ-grid">${items}</div>
+  </div>`;
+}
+function updateOnbProgress(){
+  const done = (loadProfile().onbChecklist) || {};
+  const n = ONB_CHECK.filter(c => done[c.id]).length;
+  const fill = document.getElementById('occ-fill'); if(fill) fill.style.width = Math.round(n/ONB_CHECK.length*100) + '%';
+  const cnt = document.getElementById('occ-count'); if(cnt) cnt.textContent = `${n}/${ONB_CHECK.length} completo`;
+}
 function renderOnboarding(){
   const personCard = p => {
     const m = mByName(p.name);
@@ -1422,6 +1461,7 @@ function renderOnboarding(){
   return `
   <div class="page-head"><div><h1>Onboarding<span>.</span></h1><p>Todo lo que necesitás para arrancar en Cerberus: el equipo, las herramientas, nuestro producto y qué esperamos de vos.</p></div></div>
   <div class="onb-subnav">
+    <button class="onb-jump" data-onb="onb-checklist">Checklist</button>
     <button class="onb-jump" data-onb="onb-equipo">El equipo</button>
     <button class="onb-jump" data-onb="onb-herramientas">Herramientas</button>
     <button class="onb-jump" data-onb="onb-producto">Nuestro producto</button>
@@ -1435,6 +1475,7 @@ function renderOnboarding(){
     <div class="onb-hero-txt"><span class="mono">Creatives Onboarding</span><h2>Welcome to Cerberus.</h2><p>Antes de empezar a trabajar juntos, queremos mostrarte cómo llegar a ser parte de nuestro equipo con los mejores proyectos, compensación y habilidades audiovisuales.</p></div>
     <div class="onb-video"><iframe src="https://www.youtube-nocookie.com/embed/oWlgGkfH07c" title="Guía para crecer en Cerberus" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
   </div>
+  ${onbChecklistBlock()}
 
   <div class="section-title onb-anchor" id="onb-equipo"><h2>El equipo</h2><span class="mono">01</span></div>
   <div class="onb-group-label">Equipo directivo</div>
@@ -2013,6 +2054,8 @@ function initLogin(){
   });
 }
 document.addEventListener('click', e => {
+  const chk = e.target.closest('[data-onb-check]');
+  if(chk){ const p = loadProfile(); p.onbChecklist = p.onbChecklist || {}; const id = chk.dataset.onbCheck; p.onbChecklist[id] = !p.onbChecklist[id]; saveProfile(p); chk.classList.toggle('done', !!p.onbChecklist[id]); chk.querySelector('.occ-box').textContent = p.onbChecklist[id] ? '✓' : ''; updateOnbProgress(); return; }
   const j = e.target.closest('.onb-jump'); if(!j) return;
   const el = document.getElementById(j.dataset.onb); if(!el) return;
   el.scrollIntoView({ behavior:'smooth', block:'start' });
