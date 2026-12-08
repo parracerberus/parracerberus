@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cerberus — Sales Closer · Application</title>
+<title>Cerberus — Closer de Ventas · Application</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -133,7 +133,7 @@ textarea.inp{min-height:120px;resize:vertical;line-height:1.5}
 
 <main id="top">
   <section class="hero">
-    <h1>Sales<br>Closer.</h1>
+    <h1>Closer de<br>Ventas.</h1>
     <p class="lead">Tomate el tiempo que necesites y entregá todo al final.</p>
     <div class="meta">
       <div><b>3</b><span class="mono">Pruebas</span></div>
@@ -173,7 +173,7 @@ textarea.inp{min-height:120px;resize:vertical;line-height:1.5}
     <p class="mono" style="color:var(--faint);margin-top:14px">Tu progreso se guarda solo en este navegador mientras completás.</p>
   </div>
 
-  <p class="foot">Cerberus Creative Company · Proceso de selección Sales Closer</p>
+  <p class="foot">Cerberus Creative Company · Proceso de selección Closer de Ventas</p>
 </main>
 
 <div class="submit-bar"><div class="submit-in">
@@ -195,14 +195,14 @@ const FORMSPREE_ENDPOINT = "https://formspree.io/f/xeagykdy";
 const TESTS = [
   {
     id:"t1", title:"Prueba 1 — Grabaciones de llamadas", sub:"Mostranos cómo cerrás con llamadas reales que hayas hecho",
-    tags:["Recordings","Ventas B2B","Cierre"],
+    tags:["Recordings","Ventas B2B","En inglés"],
     brief:`<h4>Contexto</h4>
       <p>Lo primero que queremos ver es <b>cómo cerrás en la cancha</b>: tu tono, cómo descubrís necesidades, cómo manejás objeciones y cómo llevás la llamada al cierre.</p>
       <h4>Qué tenés que entregar</h4>
       <ul>
         <li><b>1 a 3 grabaciones</b> de llamadas de ventas que hayas hecho (idealmente high ticket y/o B2B).</li>
-        <li>Inglés o español, pero <b>sumá al menos una en inglés</b> si tenés.</li>
-        <li>Si no podés compartir el audio por confidencialidad, mandá el <b>fragmento</b> que puedas o una llamada de práctica/roleplay reciente.</li>
+        <li><b>Tienen que ser en inglés</b> — es el idioma en el que vas a vender.</li>
+        <li>Si no podés compartir el audio por confidencialidad, mandá el <b>fragmento</b> que puedas o una llamada de práctica/roleplay reciente, siempre en inglés.</li>
       </ul>
       <h4>Qué miramos</h4>
       <ul>
@@ -213,7 +213,7 @@ const TESTS = [
       </ul>
       <h4>Formato</h4>
       <p>Subí los audios/videos a Drive (o el link que uses) en modo "cualquiera con el link" y pegá el/los enlaces abajo.</p>`,
-    deliver:"Link a tus grabaciones de llamadas"
+    deliver:"Link a tus grabaciones de llamadas (en inglés)"
   },
   {
     id:"t2", title:"Prueba 2 — Pitch en Loom", sub:"Vendé nuestro servicio como si estuvieras frente al cliente · en inglés",
@@ -311,7 +311,7 @@ document.addEventListener('input',e=>{ if(e.target.classList.contains('inp')) sa
 document.querySelectorAll('.done-row').forEach(r=>r.addEventListener('click',()=>{ const id=r.dataset.t; state[id+'_done']=!state[id+'_done']; r.classList.toggle('on',state[id+'_done']); save(); }));
 
 function summary(){
-  let s=`POSTULACIÓN — SALES CLOSER · CERBERUS\n`;
+  let s=`POSTULACIÓN — CLOSER DE VENTAS · CERBERUS\n`;
   s+=`Fecha: ${new Date().toLocaleString('es-AR')}\n\n`;
   s+=`Nombre: ${state.a_name||'—'}\nEmail: ${state.a_email||'—'}\nPortfolio: ${state.a_portfolio||'—'}\nUbicación: ${state.a_city||'—'}\n\n`;
   TESTS.forEach((t,i)=>{ s+=`— ${t.title} —\nEntrega: ${state[t.id+'_link']||'(sin link)'}\nNotas: ${state[t.id+'_notes']||'—'}\n\n`; });
@@ -328,14 +328,14 @@ function okModal(msg){
   </div></div>`;
 }
 function mailtoFallback(){
-  const subj=encodeURIComponent(`Postulación Sales Closer — ${state.a_name||'candidato'}`);
+  const subj=encodeURIComponent(`Postulación Closer de Ventas — ${state.a_name||'candidato'}`);
   const body=encodeURIComponent(summary());
   window.location.href=`mailto:${HIRING_EMAIL}?subject=${subj}&body=${body}`;
   okModal(`Se abrió tu correo con la postulación lista para enviar. Si no se abrió, tocá "Copiar mis respuestas" y mandánoslas a <b>${esc(HIRING_EMAIL.replace(/,/g,', '))}</b>.`);
 }
 async function send(){
   if(!FORMSPREE_ENDPOINT) return mailtoFallback();
-  const payload={ _subject:`Postulación Sales Closer — ${state.a_name||'candidato'}`, resumen:summary(),
+  const payload={ _subject:`Postulación Closer de Ventas — ${state.a_name||'candidato'}`, resumen:summary(),
     nombre:state.a_name||'', email:state.a_email||'', portfolio:state.a_portfolio||'', ubicacion:state.a_city||'' };
   TESTS.forEach((t,i)=>{ payload[`prueba_${i+1}_link`]=state[t.id+'_link']||''; payload[`prueba_${i+1}_notas`]=state[t.id+'_notes']||''; });
   [$('#btnSend'),$('#btnSend2')].forEach(b=>{b.disabled=true;b.textContent='Enviando…';});
