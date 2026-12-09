@@ -296,7 +296,6 @@ $('#tests').innerHTML=TESTS.map((t,i)=>`
       <div class="brief">${t.brief}</div>
       <div class="deliver">
         <div class="field" style="margin-top:0"><label>${esc(t.deliver)}</label><input class="inp" id="${t.id}_link" placeholder="https://"></div>
-        <div class="field"><label>Notas <span>(opcional)</span></label><textarea class="inp" id="${t.id}_notes"></textarea></div>
         <div class="done-row" id="${t.id}_doneRow" data-t="${t.id}"><span class="check">✓</span> Marcar esta prueba como completa</div>
       </div>
     </div>
@@ -313,7 +312,7 @@ function summary(){
   let s=`POSTULACIÓN — CLOSER DE VENTAS · CERBERUS\n`;
   s+=`Fecha: ${new Date().toLocaleString('es-AR')}\n\n`;
   s+=`Nombre: ${state.a_name||'—'}\nEmail: ${state.a_email||'—'}\nUbicación: ${state.a_city||'—'}\n\n`;
-  TESTS.forEach((t,i)=>{ s+=`— ${t.title} —\nEntrega: ${state[t.id+'_link']||'(sin link)'}\nNotas: ${state[t.id+'_notes']||'—'}\n\n`; });
+  TESTS.forEach((t,i)=>{ s+=`— ${t.title} —\nEntrega: ${state[t.id+'_link']||'(sin link)'}\n\n`; });
   return s;
 }
 function okModal(msg){
@@ -336,7 +335,7 @@ async function send(){
   if(!FORMSPREE_ENDPOINT) return mailtoFallback();
   const payload={ _subject:`Postulación Closer de Ventas — ${state.a_name||'candidato'}`, resumen:summary(),
     nombre:state.a_name||'', email:state.a_email||'', ubicacion:state.a_city||'' };
-  TESTS.forEach((t,i)=>{ payload[`prueba_${i+1}_link`]=state[t.id+'_link']||''; payload[`prueba_${i+1}_notas`]=state[t.id+'_notes']||''; });
+  TESTS.forEach((t,i)=>{ payload[`prueba_${i+1}_link`]=state[t.id+'_link']||''; });
   [$('#btnSend'),$('#btnSend2')].forEach(b=>{b.disabled=true;b.textContent='Enviando…';});
   try{
     const r=await fetch(FORMSPREE_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(payload)});
