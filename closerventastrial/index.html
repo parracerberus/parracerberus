@@ -155,7 +155,6 @@ textarea.inp{min-height:120px;resize:vertical;line-height:1.5}
       <div class="field"><label>Email</label><input class="inp" id="a_email" type="email" placeholder="tu@email.com"></div>
     </div>
     <div class="row2">
-      <div class="field"><label>Portfolio / LinkedIn <span>(opcional)</span></label><input class="inp" id="a_portfolio" placeholder="https://"></div>
       <div class="field"><label>¿Desde dónde trabajás? <span>(ciudad / zona horaria)</span></label><input class="inp" id="a_city" placeholder="Ej. Buenos Aires, GMT-3"></div>
     </div>
   </div>
@@ -197,7 +196,7 @@ const TESTS = [
     id:"t1", title:"Prueba 1 — Grabaciones de llamadas", sub:"Mostranos cómo cerrás con llamadas reales que hayas hecho",
     tags:["Recordings","Ventas B2B","En inglés"],
     brief:`<h4>Contexto</h4>
-      <p>Lo primero que queremos ver es <b>cómo cerrás en la cancha</b>: tu tono, cómo descubrís necesidades, cómo manejás objeciones y cómo llevás la llamada al cierre.</p>
+      <p>Lo primero que queremos ver es <b>cómo te desenvolvés en una llamada real</b>: tu tono, cómo detectás necesidades, cómo manejás objeciones y cómo conducís la conversación hacia el cierre.</p>
       <h4>Qué tenés que entregar</h4>
       <ul>
         <li><b>1 a 3 grabaciones</b> de llamadas de ventas que hayas hecho (idealmente high ticket y/o B2B).</li>
@@ -266,7 +265,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function save(){
-  ['a_name','a_email','a_portfolio','a_city'].forEach(id=>state[id]=$('#'+id).value);
+  ['a_name','a_email','a_city'].forEach(id=>state[id]=$('#'+id).value);
   TESTS.forEach(t=>{ state[t.id+'_link']=($('#'+t.id+'_link')||{}).value||''; state[t.id+'_notes']=($('#'+t.id+'_notes')||{}).value||''; });
   try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){}
   const s=$('#saved'); s.classList.add('show'); clearTimeout(window._st); window._st=setTimeout(()=>s.classList.remove('show'),1200);
@@ -297,14 +296,14 @@ $('#tests').innerHTML=TESTS.map((t,i)=>`
       <div class="brief">${t.brief}</div>
       <div class="deliver">
         <div class="field" style="margin-top:0"><label>${esc(t.deliver)}</label><input class="inp" id="${t.id}_link" placeholder="https://"></div>
-        <div class="field"><label>Notas para el jurado <span>(opcional)</span></label><textarea class="inp" id="${t.id}_notes" placeholder="Contanos cómo encaraste el ejercicio, decisiones, supuestos…"></textarea></div>
+        <div class="field"><label>Notas <span>(opcional)</span></label><textarea class="inp" id="${t.id}_notes"></textarea></div>
         <div class="done-row" id="${t.id}_doneRow" data-t="${t.id}"><span class="check">✓</span> Marcar esta prueba como completa</div>
       </div>
     </div>
   </div>`).join('');
 
 // restore
-['a_name','a_email','a_portfolio','a_city'].forEach(id=>{ if(state[id]) $('#'+id).value=state[id]; });
+['a_name','a_email','a_city'].forEach(id=>{ if(state[id]) $('#'+id).value=state[id]; });
 TESTS.forEach(t=>{ if(state[t.id+'_link']) $('#'+t.id+'_link').value=state[t.id+'_link']; if(state[t.id+'_notes']) $('#'+t.id+'_notes').value=state[t.id+'_notes']; const r=$('#'+t.id+'_doneRow'); if(testDone(t)) r.classList.add('on'); });
 
 document.addEventListener('input',e=>{ if(e.target.classList.contains('inp')) save(); });
@@ -313,7 +312,7 @@ document.querySelectorAll('.done-row').forEach(r=>r.addEventListener('click',()=
 function summary(){
   let s=`POSTULACIÓN — CLOSER DE VENTAS · CERBERUS\n`;
   s+=`Fecha: ${new Date().toLocaleString('es-AR')}\n\n`;
-  s+=`Nombre: ${state.a_name||'—'}\nEmail: ${state.a_email||'—'}\nPortfolio: ${state.a_portfolio||'—'}\nUbicación: ${state.a_city||'—'}\n\n`;
+  s+=`Nombre: ${state.a_name||'—'}\nEmail: ${state.a_email||'—'}\nUbicación: ${state.a_city||'—'}\n\n`;
   TESTS.forEach((t,i)=>{ s+=`— ${t.title} —\nEntrega: ${state[t.id+'_link']||'(sin link)'}\nNotas: ${state[t.id+'_notes']||'—'}\n\n`; });
   return s;
 }
@@ -336,7 +335,7 @@ function mailtoFallback(){
 async function send(){
   if(!FORMSPREE_ENDPOINT) return mailtoFallback();
   const payload={ _subject:`Postulación Closer de Ventas — ${state.a_name||'candidato'}`, resumen:summary(),
-    nombre:state.a_name||'', email:state.a_email||'', portfolio:state.a_portfolio||'', ubicacion:state.a_city||'' };
+    nombre:state.a_name||'', email:state.a_email||'', ubicacion:state.a_city||'' };
   TESTS.forEach((t,i)=>{ payload[`prueba_${i+1}_link`]=state[t.id+'_link']||''; payload[`prueba_${i+1}_notas`]=state[t.id+'_notes']||''; });
   [$('#btnSend'),$('#btnSend2')].forEach(b=>{b.disabled=true;b.textContent='Enviando…';});
   try{
