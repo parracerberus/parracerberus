@@ -929,7 +929,7 @@ function renderVacaciones(){
     <div class="gantt-row">
       <div class="who-col" data-act="goto-member" data-v="${m.id}"><img src="${avatar(m)}" alt=""><div><h4>${esc(fullName(m))}</h4><p>${esc(areaLabel(m).split(' · ')[0])}</p></div></div>
       <div class="gantt-track"><div class="gantt-grid">${grid}</div><div class="gantt-today" style="left:${todayPct}%"></div>
-        ${vs.map(v=>{const partial=m.id==='manu';return `<div class="vbar${partial?' partial':''}" style="left:${pct(v.from)}%;width:${wpct(v.from,v.to)}%" title="${fmtDate(v.from)} → ${fmtDate(v.to)}${partial?' · parcial':''}">${fmtShort(v.from)}–${fmtShort(v.to)}</div>`;}).join('')}
+        ${vs.map(v=>{const partial=(m.id==='manu'||m.id==='quimey');return `<div class="vbar${partial?' partial':''}" style="left:${pct(v.from)}%;width:${wpct(v.from,v.to)}%" title="${fmtDate(v.from)} → ${fmtDate(v.to)}${partial?' · parcial':''}">${fmtShort(v.from)}–${fmtShort(v.to)}</div>`;}).join('')}
       </div>
     </div>`).join('');
   // list by month
@@ -939,7 +939,7 @@ function renderVacaciones(){
   upcoming.forEach(r=>{const k=mkey(r.v.from);(monthsMap[k]=monthsMap[k]||[]).push(r);});
   const monthList=Object.keys(monthsMap).sort().map(k=>`
     <div class="vac-mcard"><h3>${mlabel(k)}<span>${monthsMap[k].length}</span></h3>
-      ${monthsMap[k].map(r=>`<div class="vac-item" data-act="goto-member" data-v="${r.m.id}" style="cursor:pointer"><img src="${avatar(r.m)}" alt=""><div style="flex:1"><h4>${esc(fullName(r.m))}</h4><p>${fmtShort(r.v.from)} – ${fmtShort(r.v.to)}${r.m.id==='manu'?' · parcial':''}</p></div></div>`).join('')}
+      ${monthsMap[k].map(r=>`<div class="vac-item" data-act="goto-member" data-v="${r.m.id}" style="cursor:pointer"><img src="${avatar(r.m)}" alt=""><div style="flex:1"><h4>${esc(fullName(r.m))}</h4><p>${fmtShort(r.v.from)} – ${fmtShort(r.v.to)}${(r.m.id==='manu'||r.m.id==='quimey')?' · parcial':''}</p></div></div>`).join('')}
     </div>`).join('');
   // who's off right now
   const offNow=upcoming.filter(r=>at.ymd>=r.v.from&&at.ymd<=r.v.to);
